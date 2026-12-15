@@ -1,0 +1,120 @@
+{
+  "id": "heart",
+  "title": "Inside the human heart",
+  "summary": "Watch the printed heart fill, squeeze and beat.",
+  "book": {
+    "id": "gruenberg",
+    "title": "Elementary Biology",
+    "author": "B. C. Gruenberg",
+    "year": 1919,
+    "subject": "Biology",
+    "source": "https://archive.org/details/elementarybiolog00grueuoft"
+  },
+  "page": {
+    "number": 186,
+    "image": "pages/heart-l.jpg",
+    "width": 1000,
+    "height": 1598
+  },
+  "figure": {
+    "name": "Fig. 69. Diagram of the human heart",
+    "x": 55,
+    "y": 420,
+    "width": 500,
+    "height": 465
+  },
+  "steps": [
+    {
+      "title": "Two halves",
+      "en": "The heart has two separate halves. Blood cannot pass straight from one side to the other.",
+      "hi": "हृदय के दो अलग भाग होते हैं। रक्त एक भाग से सीधे दूसरे में नहीं जा सकता।"
+    },
+    {
+      "title": "The top chambers fill",
+      "en": "Blood arrives through the veins and fills the receiving chambers at the top.",
+      "hi": "रक्त शिराओं से आकर ऊपर के ग्राही कक्षों को भरता है।"
+    },
+    {
+      "title": "The lower chambers pump",
+      "en": "It flows down through a valve. Then the strong lower chambers squeeze and push it out.",
+      "hi": "वह वाल्व से होकर नीचे आता है। फिर मज़बूत निचले कक्ष सिकुड़कर उसे बाहर धकेलते हैं।"
+    },
+    {
+      "title": "Valves keep it one way",
+      "en": "Valves close behind the blood so it cannot flow back. Their closing makes the sound of your heartbeat.",
+      "hi": "वाल्व पीछे बंद हो जाते हैं ताकि रक्त वापस न लौटे। उनके बंद होने से धड़कन की आवाज़ आती है।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "Why are there two sides?",
+        "answer": "The right side sends blood to the lungs to collect oxygen. The left side sends that oxygen-rich blood to the whole body."
+      },
+      "hi": {
+        "question": "हृदय के दो भाग क्यों होते हैं?",
+        "answer": "दायाँ भाग रक्त को ऑक्सीजन के लिए फेफड़ों में भेजता है। बायाँ भाग उसे पूरे शरीर में भेजता है।"
+      },
+      "source": "the right and left halves being quite distinct from each other"
+    },
+    {
+      "en": {
+        "question": "What do the valves do?",
+        "answer": "They let blood through one way only. When a chamber squeezes, its valve shuts so blood cannot go back."
+      },
+      "hi": {
+        "question": "वाल्व क्या करते हैं?",
+        "answer": "वे रक्त को केवल एक दिशा में जाने देते हैं और उसे वापस लौटने से रोकते हैं।"
+      },
+      "source": "valves, preventing back-flow from arteries to ventricles"
+    },
+    {
+      "en": {
+        "question": "Why is the left side stronger?",
+        "answer": "The left side pushes blood all the way around the body, which is the longer trip, so it needs more muscle."
+      },
+      "hi": {
+        "question": "बायाँ भाग ज़्यादा मज़बूत क्यों है?",
+        "answer": "वह रक्त को पूरे शरीर तक पहुँचाता है, इसलिए उसे ज़्यादा मांसपेशी चाहिए।"
+      },
+      "source": "the left heart is somewhat larger and stronger"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How many chambers are in the diagram?",
+      "options": [
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": 2,
+      "why": "There are four: two receiving chambers above and two pumping chambers below."
+    },
+    {
+      "q": "What stops blood flowing backwards?",
+      "options": [
+        "Valves",
+        "Bones",
+        "Lungs"
+      ],
+      "answer": 0,
+      "why": "Valves close behind the blood and keep it moving one way."
+    },
+    {
+      "q": "Which chambers push blood out of the heart?",
+      "options": [
+        "The upper ones",
+        "The lower ones",
+        "None of them"
+      ],
+      "answer": 1,
+      "why": "The lower chambers, the ventricles, are the pumps."
+    }
+  ],
+  "recap": [
+    "The heart is a double pump with four chambers.",
+    "The top chambers receive blood. The lower chambers push it out.",
+    "Valves keep blood moving one way."
+  ]
+}

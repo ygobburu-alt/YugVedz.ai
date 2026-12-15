@@ -11,3 +11,9 @@ temp/*.webm
 public/media/*.mp4
 public/media/*.mov
 public/media/*.webm
+# our own generated films are part of the app
+!public/media/light.mp4
+!public/media/swing.mp4
+!public/media/heart.mp4
+!public/media/loop.mp4
+!public/media/croc.mp4

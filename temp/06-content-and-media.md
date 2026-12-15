@@ -1,26 +1,28 @@
 # 06 Content and media
 
-All text is original, written for this prototype. The full scripts live in `src/content/pages.ts`.
+## Pages
+Scans come from the Internet Archive. All three books are old enough to be in the public domain in the United States, and the Archive lists them as not in copyright. Check the position in other countries before commercial use.
 
-| Page | Shows off | Interaction | Video file |
-|---|---|---|---|
-| Light through a prism (physics) | What-if simulation | Drag the lamp; swap glass for water or diamond | `prism.mp4` |
-| The human heart (biology) | 3D desk model | Turn the model, follow the blood, change activity | `heart.mp4` |
-| The Monkey and the Crocodile (story) | Branching story, character chat | Two choices; ask Monkey questions | `story.mp4` |
+| Lesson | Book and page | Source |
+|---|---|---|
+| Light through a prism | F. R. Gorton, *A High School Course in Physics*, 1910, p. 321 | https://archive.org/details/highschoolcourse00gortrich |
+| The simple pendulum | same book, p. 74 | same |
+| Inside the human heart | B. C. Gruenberg, *Elementary Biology*, 1919, p. 186 | https://archive.org/details/elementarybiolog00grueuoft |
+| The journey of the blood | same book, p. 187 | same |
+| The Monkey and the Crocodile | E. C. Babbitt, *Jataka Tales*, 1912, p. 5 | https://archive.org/details/jatakatalesanima00babb |
 
-Each page has a short passage, suggested tutor questions with a source line, three quiz questions and a recap.
+NCERT or other current textbook pages are not used, because republishing them needs permission.
 
-## Adding the sample videos
-1. Put the files in this `temp/` folder.
-2. Copy them to `public/media/`.
-3. In `src/content/pages.ts`, set `video: { src: 'media/prism.mp4', description: '...' }` on the page.
+## Films
+`public/media/*.mp4`: 720 x 1280, 43 to 60 seconds, 9 to 12 MB, captions in the picture. They are rendered by the app's own AR engine on a computer-made desk. They are **not** phone recordings. Narration uses the Windows "Heera" voice; check Microsoft's terms, or record a person, before public or commercial release.
 
-A "Watch" tab then appears beside "Explore". If the file cannot load, the page returns to the interactive figure.
+To make them again (Windows, with Chrome and the dev server running): `node tools/make-films.mjs <temp folder> [light swing heart loop croc]`
 
-**Suggested format:** MP4 (H.264), 720p, 10-30 seconds, under 10 MB, no flashing. Write a text description for each, and add captions if there is speech.
-
-Videos are ignored by git, so they are not published unless that is changed on purpose.
+## Adding a page
+1. Put both page images (1000 px wide) and their `-s.jpg` thumbnails (420 px) in `public/pages`.
+2. Add a lesson in `src/content/lessons.ts` with the figure's position.
+3. Draw its movement in `src/ar/figures.ts`, and a model in `src/ar/models.ts`.
 
 ## To review
-- Hindi tutor answers need a fluent reader's check.
-- The heart model is simplified and not to scale. A biology teacher should check it.
+- Hindi text needs a fluent reader's check.
+- The heart drawing and model are simplified. A biology teacher should check them.

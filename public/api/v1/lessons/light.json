@@ -1,0 +1,120 @@
+{
+  "id": "light",
+  "title": "Light through a prism",
+  "summary": "See why a glass prism turns sunlight into a band of colours.",
+  "book": {
+    "id": "gorton",
+    "title": "A High School Course in Physics",
+    "author": "F. R. Gorton",
+    "year": 1910,
+    "subject": "Physics",
+    "source": "https://archive.org/details/highschoolcourse00gortrich"
+  },
+  "page": {
+    "number": 321,
+    "image": "pages/light-r.jpg",
+    "width": 1000,
+    "height": 1611
+  },
+  "figure": {
+    "name": "Fig. 258. The separation of white light",
+    "x": 425,
+    "y": 575,
+    "width": 520,
+    "height": 285
+  },
+  "steps": [
+    {
+      "title": "Sunlight goes in",
+      "en": "A narrow beam of sunlight travels straight until it meets the glass.",
+      "hi": "सूरज की रोशनी की एक पतली किरण सीधी चलती है, जब तक वह काँच से नहीं मिलती।"
+    },
+    {
+      "title": "It bends going in",
+      "en": "Light goes slower in glass than in air, so the beam bends as it enters.",
+      "hi": "काँच में प्रकाश हवा से धीमा चलता है, इसलिए अंदर जाते समय किरण मुड़ जाती है।"
+    },
+    {
+      "title": "The colours spread",
+      "en": "It bends again as it leaves. Each colour bends by its own amount, so the colours spread out.",
+      "hi": "बाहर निकलते समय वह फिर मुड़ती है। हर रंग अलग मात्रा में मुड़ता है, इसलिए रंग फैल जाते हैं।"
+    },
+    {
+      "title": "Red least, violet most",
+      "en": "Red bends the least and violet bends the most. This band of colours is called a spectrum.",
+      "hi": "लाल सबसे कम और बैंगनी सबसे ज़्यादा मुड़ता है। रंगों की इस पट्टी को वर्णक्रम कहते हैं।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "Why does light bend?",
+        "answer": "Light moves more slowly in glass than in air. When it enters at a slant, the change of speed turns it to a new direction."
+      },
+      "hi": {
+        "question": "प्रकाश मुड़ता क्यों है?",
+        "answer": "काँच में प्रकाश हवा की तुलना में धीमा चलता है। तिरछा प्रवेश करने पर चाल बदलने से उसकी दिशा बदल जाती है।"
+      },
+      "source": "the beam will be refracted"
+    },
+    {
+      "en": {
+        "question": "Why do the colours separate?",
+        "answer": "Each colour bends by a different amount. Violet bends the most and red the least, so they leave in different directions."
+      },
+      "hi": {
+        "question": "रंग अलग क्यों हो जाते हैं?",
+        "answer": "हर रंग अलग मात्रा में मुड़ता है। बैंगनी सबसे ज़्यादा और लाल सबसे कम मुड़ता है।"
+      },
+      "source": "the light of different colors is refracted in varying degree"
+    },
+    {
+      "en": {
+        "question": "Can the colours become white again?",
+        "answer": "Yes. The page shows a second prism, turned the other way, that brings the colours back together as white light."
+      },
+      "hi": {
+        "question": "क्या रंग फिर से सफ़ेद बन सकते हैं?",
+        "answer": "हाँ। उल्टा रखा दूसरा प्रिज़्म रंगों को फिर मिलाकर सफ़ेद प्रकाश बना देता है।"
+      },
+      "source": "the colors may be turned together again to form white light"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which colour bends the most in a prism?",
+      "options": [
+        "Red",
+        "Green",
+        "Violet"
+      ],
+      "answer": 2,
+      "why": "Violet bends the most. Red bends the least. The other colours lie between them."
+    },
+    {
+      "q": "You swap the glass for water. What happens to the bend?",
+      "options": [
+        "It gets smaller",
+        "It gets bigger",
+        "It stays the same"
+      ],
+      "answer": 0,
+      "why": "Water slows light less than glass does, so the light turns less."
+    },
+    {
+      "q": "What is the band of colours called?",
+      "options": [
+        "A spectrum",
+        "A shadow",
+        "A lens"
+      ],
+      "answer": 0,
+      "why": "The band made by separating light is called a spectrum."
+    }
+  ],
+  "recap": [
+    "White light is a mixture of colours.",
+    "Light bends when it enters and leaves glass at a slant.",
+    "Violet bends most and red least, so the colours spread."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "swing",
+  "title": "The simple pendulum",
+  "summary": "Swing the printed pendulum, then change its length or take it to the Moon.",
+  "book": {
+    "id": "gorton",
+    "title": "A High School Course in Physics",
+    "author": "F. R. Gorton",
+    "year": 1910,
+    "subject": "Physics",
+    "source": "https://archive.org/details/highschoolcourse00gortrich"
+  },
+  "page": {
+    "number": 74,
+    "image": "pages/swing-l.jpg",
+    "width": 1000,
+    "height": 1611
+  },
+  "figure": {
+    "name": "Fig. 40. The simple pendulum",
+    "x": 105,
+    "y": 735,
+    "width": 370,
+    "height": 490
+  },
+  "steps": [
+    {
+      "title": "Lift the ball",
+      "en": "A small ball hangs from a fixed point. Pull it to one side and it rises a little.",
+      "hi": "एक छोटी गेंद एक स्थिर बिंदु से लटकी है। उसे एक ओर खींचो तो वह थोड़ी ऊपर उठती है।"
+    },
+    {
+      "title": "Let it go",
+      "en": "Gravity pulls it back. It moves fastest at the lowest point, then slows as it climbs the other side.",
+      "hi": "गुरुत्वाकर्षण उसे वापस खींचता है। सबसे नीचे वह सबसे तेज़ होती है, फिर दूसरी ओर चढ़ते हुए धीमी हो जाती है।"
+    },
+    {
+      "title": "A steady beat",
+      "en": "Small swings all take the same time. That is why pendulums were used to keep clocks steady.",
+      "hi": "छोटे झूले हमेशा बराबर समय लेते हैं। इसीलिए घड़ियों में लोलक लगाए जाते थे।"
+    },
+    {
+      "title": "Length sets the time",
+      "en": "A longer pendulum swings more slowly. The weight of the ball makes no difference.",
+      "hi": "लंबा लोलक धीरे झूलता है। गेंद के वज़न से कोई फ़र्क नहीं पड़ता।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "Why does it come back?",
+        "answer": "Gravity pulls the raised ball down. It gains speed, passes the lowest point, and climbs the other side until it stops and returns."
+      },
+      "hi": {
+        "question": "यह वापस क्यों आता है?",
+        "answer": "गुरुत्वाकर्षण उठी हुई गेंद को नीचे खींचता है। वह सबसे नीचे से गुज़रकर दूसरी ओर चढ़ती है और फिर लौटती है।"
+      },
+      "source": "a weightless thread of constant length"
+    },
+    {
+      "en": {
+        "question": "What is the length of a pendulum?",
+        "answer": "It is the distance from the fixed point to the centre of the ball, shown as O to A on this page."
+      },
+      "hi": {
+        "question": "लोलक की लंबाई क्या है?",
+        "answer": "स्थिर बिंदु से गेंद के केंद्र तक की दूरी। इस पन्ने पर यह O से A तक है।"
+      },
+      "source": "the distance OA from the point of suspension to the center of the ball"
+    },
+    {
+      "en": {
+        "question": "What is the amplitude?",
+        "answer": "It is how far the ball moves from its resting place to one side, shown as A to C."
+      },
+      "hi": {
+        "question": "आयाम क्या है?",
+        "answer": "गेंद अपनी विश्राम स्थिति से एक ओर जितनी दूर जाती है, वह आयाम है। यहाँ यह A से C तक है।"
+      },
+      "source": "is the amplitude of vibration"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where does the ball move fastest?",
+      "options": [
+        "At the top of the swing",
+        "At the lowest point",
+        "It never changes speed"
+      ],
+      "answer": 1,
+      "why": "It speeds up on the way down, so it is fastest at the lowest point."
+    },
+    {
+      "q": "You make the thread longer. What happens?",
+      "options": [
+        "Each swing takes more time",
+        "Each swing takes less time",
+        "Nothing changes"
+      ],
+      "answer": 0,
+      "why": "A longer pendulum takes more time for each swing."
+    },
+    {
+      "q": "On the Moon, gravity is weaker. The pendulum swings…",
+      "options": [
+        "Faster",
+        "Slower",
+        "At the same speed"
+      ],
+      "answer": 1,
+      "why": "Weaker gravity pulls the ball back more gently, so each swing takes longer."
+    }
+  ],
+  "recap": [
+    "Gravity brings a pendulum back each time.",
+    "Small swings take equal time.",
+    "Longer thread or weaker gravity means slower swings."
+  ]
+}

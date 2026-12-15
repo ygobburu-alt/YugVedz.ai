@@ -1,30 +1,52 @@
-import { useState } from 'react'
-import NextNote from '../components/NextNote'
-import { PAGES } from '../content/pages'
-import { clearPages, savedPages } from '../lib/cache'
+import LessonCard from '../components/LessonCard'
+import SearchBox from '../components/SearchBox'
+import { BOOKS, LESSONS, pageFile, search } from '../content/lessons'
+import { useProgress } from '../lib/saved'
 
-export default function Library() {
-  const [saved, setSaved] = useState(savedPages)
+export default function Library({ query }: { query: string }) {
+  const hits = query ? search(query) : []
   return (
     <div className="library">
-      <h1 tabIndex={-1}>Choose a page</h1>
-      <p className="lead">Three sample books to try.</p>
-      <NextNote>Pick a book. You will see its page, and nothing is scanned until you press the button.</NextNote>
-      <ul className="shelf">
-        {PAGES.map((p) => (
-          <li key={p.id}>
-            <a className="book" href={`#/scan/${p.id}`}>
-              <span className="label">
-                <span className="line"><small>Subject</small>{p.subject}</span>
-                <span className="line title"><small>Page {p.pageNo}</small>{p.title}</span>
-              </span>
-            </a>
-            <p className="muted">{saved.includes(p.id) ? '✓ Saved. Opens at once.' : 'Not scanned yet'}</p>
-          </li>
-        ))}
-      </ul>
-      {saved.length > 0 && (
-        <button className="btn quiet small" onClick={() => { clearPages(); setSaved([]) }}>Clear saved pages</button>
+      <div className="head wide"><h1 tabIndex={-1}>{query ? 'Search' : 'Library'}</h1><SearchBox key={query} value={query} /></div>
+      {query ? (
+        <section aria-live="polite">
+          <p className="lead">{hits.length ? `${hits.length} ${hits.length === 1 ? 'page' : 'pages'} for “${query}”` : `Nothing in the library matches “${query}” yet.`}</p>
+          <div className="cards">{(hits.length ? hits : LESSONS).map((l) => <LessonCard key={l.id} lesson={l} />)}</div>
+          <p><a href="#/library">Show all books</a></p>
+        </section>
+      ) : (
+        <>
+          <p className="lead">{BOOKS.length} books, {LESSONS.length} living pages. Open a book to read the pages, or go straight to a lesson.</p>
+          <ul className="shelf">
+            {BOOKS.map((b) => {
+              const mine = LESSONS.filter((l) => l.book === b.id)
+              return (
+                <li key={b.id}>
+                  <a className="book" href={`#/read/${mine[0].id}`} style={{ '--cover': b.colour } as React.CSSProperties}>
+                    <img src={pageFile(mine[0]).replace('.jpg', '-s.jpg')} alt="" />
+                    <span className="label"><small>{b.subject}</small><strong>{b.title}</strong><small>{b.author}, {b.year}</small></span>
+                  </a>
+                  <ul>{mine.map((l) => <li key={l.id}><a href={`#/lesson/${l.id}`}>{l.title}</a> <span className="muted">page {l.pageNo[l.side]}</span></li>)}</ul>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
+    </div>
+  )
+}
+
+export function Saved() {
+  const { saved } = useProgress()
+  const mine = LESSONS.filter((l) => saved.includes(l.id))
+  return (
+    <div className="library">
+      <h1 tabIndex={-1}>Saved lessons</h1>
+      {mine.length ? (
+        <><p className="lead">Kept on this device.</p><div className="cards">{mine.map((l) => <LessonCard key={l.id} lesson={l} />)}</div></>
+      ) : (
+        <><p className="lead">Nothing saved yet. Press Save in any lesson to keep it here.</p><a className="btn" href="#/library">Open the library</a></>
       )}
     </div>
   )

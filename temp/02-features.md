@@ -1,16 +1,19 @@
 # 02 Features
 
-| Pitched feature | In this prototype |
-|---|---|
-| Scan a textbook page | **Mocked.** Camera or sample page. The shutter opens the page the student chose; nothing is recognised |
-| What-if simulation | **Real.** Prism ray tracing runs live. Colour spread is exaggerated for visibility, and the screen says so |
-| AR animation | **Partly mocked.** Live figures replace the printed figure. Sample videos can fill the "Watch" slot |
-| 3D model on a desk | **Partly real.** The 3D heart is interactive. Desk view overlays it on the camera without surface tracking |
-| Story with branching routes | **Real interaction, pre-written content** |
-| Character / voice tutor (Gemini Live) | **Mocked.** Scripted answers matched by keyword, spoken by the browser's own voice |
-| Several languages | **Sample.** Tutor answers in English and Hindi |
-| Quizzes | **Real interaction, pre-written content** |
-| Page cache (Firestore) | **Mocked** with `localStorage` |
-| Colour-blind support | **Real** |
-| Low-end fallback | **Real.** Lite mode uses 2D and no video; automatic when WebGL is missing |
-| Publisher, school and coach tools; SDK and API | **Left out** |
+Status: **Real** works now. **Sample** works, with content written in advance. **Planned** is not built.
+
+| Feature | Status | What it does now |
+|---|---|---|
+| AR lesson on the page | **Real**, for library pages | The camera recognises five pages, follows the page as it moves, and draws the moving figure on the print |
+| Practice book | **Real** | The same lessons on a 3D book, for anyone without a camera or a printed copy |
+| Voice tutor | **Sample** | Reads each step aloud and stops when you ask. Questions can be spoken, typed or tapped. Answers are pre-written and quote the page |
+| What-if | **Real** | Prism angles and pendulum times are calculated. Colour spread is exaggerated and the screen says so |
+| Library | **Sample** | Three public-domain books, five living pages |
+| Search in your words | **Real**, small library | English, Hindi, Hinglish and small typing mistakes, by word matching |
+| 3D models on the desk | **Partly real** | Turn and resize the model over the camera view. It is not fixed to the table surface |
+| Stories become films | **Sample** | Two choices, seven scenes, and a chat with Monkey |
+| For every learner | **Real** | Six support modes, see `03-neuroinclusion.md` |
+| Class films | **Sample** | Five narrated MP4 films to play or download |
+| Embed and data | **Real**, read-only | An iframe for any website, and static JSON at `api/v1` |
+| Any textbook page, from a photo | **Planned** | Needs the AI service in `05-architecture.md` |
+| Accounts, publisher tools, Android and iOS SDKs | **Planned** | |

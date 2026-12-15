@@ -1,4 +1,4 @@
-# 01 Vision
+# 01 Vision: YugVedz.ai
 
 ## In one line
 Point a camera at the textbook you already own, and the page becomes something you can play with, question and understand.

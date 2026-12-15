@@ -8,12 +8,13 @@ type Props = {
   /** A familiar amount to compare with, drawn under the value. */
   compare: { label: string; value: number }
   words: string
+  digits?: number
 }
 
 /** A number on its own, or a bar with a comparison when Numbers made visual is on. */
-export default function Measure({ label, value, unit, max, compare, words }: Props) {
+export default function Measure({ label, value, unit, max, compare, words, digits = 0 }: Props) {
   const { s } = useSupport()
-  const shown = Math.round(value)
+  const shown = value.toFixed(digits)
   if (!s.numbers)
     return (
       <p className="measure">

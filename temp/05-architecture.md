@@ -1,18 +1,23 @@
 # 05 Architecture
 
-## Prototype
-Vite, React, TypeScript, Three.js. No server, no keys, no network calls for content.
+## This version
+Vite, React, TypeScript, Three.js. No server and no keys. The camera picture never leaves the device. Spoken questions use the browser's own speech service, which may process audio online.
 
 ```
 src/
-  App.tsx          routes (URL hash)
-  content/pages.ts demo pages, tutor scripts, quizzes
-  support/         learning-support settings and panel
-  screens/         Welcome, Library, Scan, Lesson, Quiz, Recap
-  experiences/     PrismLab, HeartModel, StoryPath
-  components/      Tutor, ReadAloud, Measure, Sketch
-  lib/             optics, speech, cache, camera
+  App.tsx            routes (URL hash)
+  content/           lessons, story film, search, tutor answers
+  ar/tracker.ts      finds and follows a page in the camera picture
+  ar/figures.ts      draws each moving figure in page coordinates
+  ar/desk.ts         3D book and desk
+  ar/models.ts       prism, pendulum, heart, paper theatre
+  ar/stages.tsx      camera, 3D and flat views, all using the same drawing
+  screens/           Home, Library, Reader, Player, Teach
+  support/           learning-support settings
+tools/               development only: films, API files, tracking test, screenshots
 ```
+
+**How tracking works.** Each page is kept as a 33 x 48 grey thumbnail. The app compares it with the area inside the guide, then nudges the four corners until the match is best, many times a second. In a simulated moving-camera test all five pages were found in about 0.3 s, and the figure stayed within 2 to 5 px of the print on a 390 px wide screen. It has **not** been tested on a range of real phones, lighting or worn books.
 
 ## Production direction (from the pitch)
 ```
@@ -32,10 +37,10 @@ photo -> page reading -> embedding -> match in page library?
 
 Model names come from summaries of a spoken pitch and are **unverified**. Check current Google Cloud documentation before building.
 
-## Where the mocks get replaced
-- `lib/cache.ts` -> page store
-- `screens/Scan.tsx` (preparing steps) -> recognition and generation
-- `components/Tutor.tsx` (`findAnswer`) -> grounded model call
+## Where the service plugs in
+- `content/lessons.ts` -> lessons from the page store
+- `ar/tracker.ts` (`recognise`) -> page search across many books; on-device following stays
+- `findAnswer` -> grounded model call
 
 ## Open questions for production
 - Copyright: rights to transform and store publishers' pages.

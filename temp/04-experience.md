@@ -1,20 +1,21 @@
 # 04 Experience
 
 ## Flow
-Choose how you learn (skippable) -> Pick a book -> Scan -> Live page (read, explore, ask) -> Quiz -> Recap
+Scan a page, or open a book -> the figure moves on the paper -> ask, change something, stand it on the desk -> three questions -> next page
 
 ## Screens
-- **Welcome:** the promise and the five support options. Turning one on changes the screen immediately, so the student sees what it does.
-- **Library:** three sample books. A scanned page is marked as saved.
-- **Scan:** viewfinder with the sample page or camera. The first scan prepares; later scans open at once.
-- **Live page:** looks like the printed page, but its figure works. The tutor sits beside it.
-- **Quiz:** three questions, one at a time, with explanations and retries.
-- **Recap:** what the page taught, and where to go next.
+- **Home:** the AR film, scan, pages to open, search, learning support.
+- **Library:** books, pages and search results.
+- **Reader:** the real two-page spread with its figures marked; a text version of every lesson.
+- **Lesson:** the book fills the screen. Caption card and five actions at the bottom: Ask, What if, Quiz, On my desk, Save.
+- **Scan:** the same lesson screen over the live camera.
+- **Saved**, **Teachers** (class films, embed and data).
 
 ## Visual direction
-Drawn from the Indian school bag: books covered in **brown kraft paper with a white name label**, **fountain-pen blue** ink, ruled paper with a **red margin line**.
+The page is the hero: warm scanned paper and a wooden desk, with a quiet interface around it.
+- Cloth-coloured book covers, fountain-pen blue, school-bus yellow for what is active.
 - Type: Baloo 2 for headings (an Indian typeface with Devanagari), Lexend for reading.
-- The one bold moment is the printed figure turning live. Everything else stays quiet.
+- Moving parts look drawn onto the print, in its perspective.
 
 ## Voice
-Speaks to the student as a capable person. Plain, specific, brief. Good: "Drag the lamp to change the angle." Avoid: "Unleash the magic of light!"
+Speaks to the student as a capable person. Plain, specific, brief. Good: "Make the thread longer, and each swing takes more time." Avoid: "Unleash the magic of science!"

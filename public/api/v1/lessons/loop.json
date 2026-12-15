@@ -1,0 +1,120 @@
+{
+  "id": "loop",
+  "title": "The journey of the blood",
+  "summary": "Follow blood from the body to the lungs and back again.",
+  "book": {
+    "id": "gruenberg",
+    "title": "Elementary Biology",
+    "author": "B. C. Gruenberg",
+    "year": 1919,
+    "subject": "Biology",
+    "source": "https://archive.org/details/elementarybiolog00grueuoft"
+  },
+  "page": {
+    "number": 187,
+    "image": "pages/heart-r.jpg",
+    "width": 1000,
+    "height": 1598
+  },
+  "figure": {
+    "name": "Fig. 70. The double circulation of the blood",
+    "x": 520,
+    "y": 235,
+    "width": 420,
+    "height": 730
+  },
+  "steps": [
+    {
+      "title": "Back from the body",
+      "en": "Blood returns from the body to the right side of the heart. It has given away much of its oxygen.",
+      "hi": "रक्त शरीर से हृदय के दाएँ भाग में लौटता है। वह अपनी काफ़ी ऑक्सीजन दे चुका है।"
+    },
+    {
+      "title": "Up to the lungs",
+      "en": "The right side pumps it up to the lungs, where it picks up fresh oxygen.",
+      "hi": "दायाँ भाग उसे फेफड़ों तक भेजता है, जहाँ वह ताज़ी ऑक्सीजन लेता है।"
+    },
+    {
+      "title": "Out to the body",
+      "en": "It comes back to the left side, which pumps it out to every part of the body.",
+      "hi": "वह बाएँ भाग में लौटता है, जो उसे शरीर के हर हिस्से तक भेजता है।"
+    },
+    {
+      "title": "Two loops, one heart",
+      "en": "So blood travels in two loops, and it passes through the heart twice on each full trip.",
+      "hi": "इस तरह रक्त दो चक्करों में चलता है और हर पूरे चक्कर में हृदय से दो बार गुज़रता है।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "What happens in the lungs?",
+        "answer": "The blood gives up carbon dioxide and takes in oxygen from the air you breathe."
+      },
+      "hi": {
+        "question": "फेफड़ों में क्या होता है?",
+        "answer": "रक्त कार्बन डाइऑक्साइड छोड़ता है और साँस की हवा से ऑक्सीजन लेता है।"
+      },
+      "source": "its carbon dioxide replaced by oxygen"
+    },
+    {
+      "en": {
+        "question": "Why is part of the picture shaded?",
+        "answer": "The shaded part shows blood that is low in oxygen."
+      },
+      "hi": {
+        "question": "चित्र का कुछ भाग गहरा क्यों है?",
+        "answer": "गहरा भाग कम ऑक्सीजन वाले रक्त को दिखाता है।"
+      },
+      "source": "the shaded portion represents blood lacking in oxygen"
+    },
+    {
+      "en": {
+        "question": "How long does one trip take?",
+        "answer": "The next page of this book says that blood passes round the body in about half a minute. When you exercise, it is faster."
+      },
+      "hi": {
+        "question": "एक चक्कर में कितना समय लगता है?",
+        "answer": "इस किताब के अगले पन्ने के अनुसार लगभग आधा मिनट। व्यायाम करते समय यह तेज़ होता है।"
+      },
+      "source": "The double circulation of the blood"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where does blood pick up oxygen?",
+      "options": [
+        "In the lungs",
+        "In the legs",
+        "In the heart"
+      ],
+      "answer": 0,
+      "why": "Blood takes in oxygen as it passes through the lungs."
+    },
+    {
+      "q": "How many times does blood pass through the heart on one full trip?",
+      "options": [
+        "Once",
+        "Twice",
+        "Four times"
+      ],
+      "answer": 1,
+      "why": "Once on the way to the lungs and once on the way to the body."
+    },
+    {
+      "q": "Which side pumps blood to the body?",
+      "options": [
+        "The left side",
+        "The right side",
+        "Neither side"
+      ],
+      "answer": 0,
+      "why": "The left side sends oxygen-rich blood to the whole body."
+    }
+  ],
+  "recap": [
+    "Blood travels in two loops.",
+    "One loop goes to the lungs, and one goes to the body.",
+    "Blood picks up oxygen in the lungs."
+  ]
+}

@@ -1,70 +1,66 @@
 import { useState, type FormEvent } from 'react'
-import { findAnswer, type Page, type QA } from '../content/pages'
-import { canSpeak, useSpeech } from '../lib/speech'
+import { findAnswer, type Lesson, type QA } from '../content/lessons'
+import { canListen, canSpeak, useListen, useSpeech } from '../lib/speech'
 import { useSupport } from '../support/SupportContext'
+import { Icon } from './icons'
 
-type Entry = { typed?: string; qa: QA | null }
+const MISSING = {
+  en: 'This page does not cover that. Try one of the questions here, or ask your teacher.',
+  hi: 'इस पन्ने पर इसका उत्तर नहीं है। यहाँ दिए गए सवालों में से एक चुनो, या अपने शिक्षक से पूछो।',
+}
 
-export default function Tutor({ page }: { page: Page }) {
+export default function Tutor({ lesson }: { lesson: Lesson }) {
   const { s } = useSupport()
+  const hi = s.lang === 'hi'
   const { speak, stop, speaking } = useSpeech()
-  const [hindi, setHindi] = useState(false)
-  const [entry, setEntry] = useState<Entry | null>(null)
+  const [entry, setEntry] = useState<{ typed?: string; qa: QA | null } | null>(null)
   const [text, setText] = useState('')
-  const { tutor } = page
+  const answer = (qa: QA | null) => (qa ? (hi ? qa.hi.a : qa.a) : MISSING[s.lang])
 
-  const inHindi = hindi && !!entry?.qa
-  const answer = (e: Entry) =>
-    e.qa ? (hindi ? e.qa.hi.a : e.qa.a) : 'This page does not cover that. Try one of the questions above, or ask your teacher.'
-  const read = (e: Entry) => speak([answer(e)], hindi && e.qa ? 'hi-IN' : 'en-IN')
-
-  const ask = (e: Entry) => {
-    stop()
+  const ask = (e: { typed?: string; qa: QA | null }) => {
     setEntry(e)
-    if (s.speakAnswers) read(e)
+    if (s.sound) speak(answer(e.qa), s.lang)
   }
-  const submit = (ev: FormEvent) => {
-    ev.preventDefault()
-    const typed = text.trim()
-    if (!typed) return
-    ask({ typed, qa: findAnswer(page, typed) })
+  const typed = (q: string) => q.trim() && ask({ typed: q.trim(), qa: findAnswer(lesson, q) })
+  const mic = useListen(typed)
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    typed(text)
     setText('')
   }
 
   return (
-    <section className="tutor" aria-labelledby="tutor-title">
-      <header>
-        <h2 id="tutor-title">{page.id === 'story' ? 'Talk to Monkey' : 'Ask the tutor'}</h2>
-        <button className="btn quiet small" lang={hindi ? 'en' : 'hi'} onClick={() => { stop(); setHindi(!hindi) }}>
-          {hindi ? 'English' : 'हिंदी'}
+    <div className="tutor">
+      <p className="muted">{lesson.id === 'croc' ? 'You are talking to Monkey. The film is paused.' : 'The lesson is paused while you ask.'}</p>
+      {canListen && (
+        <button className={`btn mic ${mic.state === 'listening' ? 'on' : ''}`} onClick={() => { if (mic.state === 'listening') return mic.cancel(); stop(); mic.listen(s.lang) }}>
+          <Icon name="mic" /> {mic.state === 'listening' ? 'Listening… tap to stop' : 'Ask out loud'}
         </button>
-      </header>
-      <p className="muted">{tutor.intro}</p>
-      <div className="asks">
-        {tutor.qas.map((qa) => (
-          <button key={qa.q} className="ask" lang={hindi ? 'hi' : 'en'} onClick={() => ask({ qa })}>{hindi ? qa.hi.q : qa.q}</button>
-        ))}
-      </div>
+      )}
+      {mic.state === 'failed' && <p role="status">I could not hear that. Try again, or type your question.</p>}
       <div aria-live="polite">
         {entry && (
           <div className="answer">
-            <p className="asked" lang={inHindi && !entry.typed ? 'hi' : 'en'}>{entry.typed ?? (hindi ? entry.qa!.hi.q : entry.qa!.q)}</p>
-            <p lang={inHindi ? 'hi' : 'en'}>{answer(entry)}</p>
-            {entry.qa && <blockquote>From page {page.pageNo}: “{entry.qa.cite}”</blockquote>}
-            {canSpeak && (
-              <button className="btn quiet small" onClick={() => (speaking ? stop() : read(entry))}>{speaking ? 'Stop' : 'Listen'}</button>
-            )}
+            <p className="asked" lang={entry.typed ? undefined : s.lang}>{entry.typed ?? (hi ? entry.qa!.hi.q : entry.qa!.q)}</p>
+            <p lang={s.lang}>{answer(entry.qa)}</p>
+            {entry.qa && <blockquote>Page {lesson.pageNo[lesson.side]}: “{entry.qa.cite}”</blockquote>}
+            {canSpeak && <button className="btn quiet small" onClick={() => (speaking ? stop() : speak(answer(entry.qa), s.lang))}>{speaking ? 'Stop' : 'Listen again'}</button>}
           </div>
         )}
       </div>
+      <div className="asks">
+        {lesson.qas.map((qa) => (
+          <button key={qa.q} className="ask" lang={s.lang} onClick={() => ask({ qa })}>{hi ? qa.hi.q : qa.q}</button>
+        ))}
+      </div>
       <form onSubmit={submit}>
-        <label htmlFor="ask-box">Your own question, in English</label>
-        <div className="row">
+        <label htmlFor="ask-box">Or type it, in English, Hindi or Hinglish</label>
+        <div className="row tight">
           <input id="ask-box" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" />
           <button className="btn">Ask</button>
         </div>
       </form>
-      <p className="fine">Prototype: answers are written in advance.</p>
-    </section>
+      {canListen && <p className="fine">Asking out loud uses your browser’s own speech service, which may process your voice online.</p>}
+    </div>
   )
 }

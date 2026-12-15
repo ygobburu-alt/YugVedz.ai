@@ -46,7 +46,7 @@ export default function SupportPanel({ open, onClose }: { open: boolean; onClose
     ? 'On, because your device asks for less motion.'
     : s.calm
       ? 'On, because Calm and predictable is on.'
-      : 'Stops animation, such as the beating heart.'
+      : 'Stops animation, such as the swinging pendulum.'
 
   return (
     <dialog ref={ref} className="panel" aria-labelledby="panel-title" onClose={onClose}
@@ -74,17 +74,26 @@ export default function SupportPanel({ open, onClose }: { open: boolean; onClose
             onChange={(e) => set({ lessMotion: e.target.checked })} />
           <span><strong>Less motion</strong><span className="what">{motionNote}</span></span>
         </label>
+        <fieldset className="sizes">
+          <legend>Lesson language</legend>
+          {([['en', 'English'], ['hi', 'हिंदी']] as const).map(([v, name]) => (
+            <label key={v} lang={v}>
+              <input type="radio" name="lang" checked={s.lang === v} onChange={() => set({ lang: v })} />
+              {name}
+            </label>
+          ))}
+        </fieldset>
         <label className="check">
-          <input type="checkbox" checked={s.speakAnswers && canSpeak} disabled={!canSpeak}
-            onChange={(e) => set({ speakAnswers: e.target.checked })} />
-          <span><strong>Speak answers aloud</strong>
-            <span className="what">{canSpeak ? 'Answers are always shown as text too.' : 'This browser has no voice. Text still works.'}</span></span>
+          <input type="checkbox" checked={s.sound && canSpeak} disabled={!canSpeak}
+            onChange={(e) => set({ sound: e.target.checked })} />
+          <span><strong>Read lessons aloud</strong>
+            <span className="what">{canSpeak ? 'Everything spoken is also shown as text.' : 'This browser has no voice. Text still works.'}</span></span>
         </label>
         <label className="check">
           <input type="checkbox" checked={s.lite || !hasWebGL()} disabled={!hasWebGL()}
             onChange={(e) => set({ lite: e.target.checked })} />
           <span><strong>Lite mode</strong>
-            <span className="what">{hasWebGL() ? 'Flat drawings and no video. Good for slow phones.' : 'On, because this device cannot show 3D.'}</span></span>
+            <span className="what">{hasWebGL() ? 'Flat pages instead of 3D. Good for slow phones.' : 'On, because this device cannot show 3D.'}</span></span>
         </label>
         <button className="btn quiet" onClick={reset}>Reset to standard</button>
       </div>

@@ -1,0 +1,134 @@
+{
+  "lessons": [
+    {
+      "id": "light",
+      "title": "Light through a prism",
+      "summary": "See why a glass prism turns sunlight into a band of colours.",
+      "book": {
+        "id": "gorton",
+        "title": "A High School Course in Physics",
+        "author": "F. R. Gorton",
+        "year": 1910,
+        "subject": "Physics",
+        "source": "https://archive.org/details/highschoolcourse00gortrich"
+      },
+      "page": {
+        "number": 321,
+        "image": "pages/light-r.jpg",
+        "width": 1000,
+        "height": 1611
+      },
+      "figure": {
+        "name": "Fig. 258. The separation of white light",
+        "x": 425,
+        "y": 575,
+        "width": 520,
+        "height": 285
+      }
+    },
+    {
+      "id": "swing",
+      "title": "The simple pendulum",
+      "summary": "Swing the printed pendulum, then change its length or take it to the Moon.",
+      "book": {
+        "id": "gorton",
+        "title": "A High School Course in Physics",
+        "author": "F. R. Gorton",
+        "year": 1910,
+        "subject": "Physics",
+        "source": "https://archive.org/details/highschoolcourse00gortrich"
+      },
+      "page": {
+        "number": 74,
+        "image": "pages/swing-l.jpg",
+        "width": 1000,
+        "height": 1611
+      },
+      "figure": {
+        "name": "Fig. 40. The simple pendulum",
+        "x": 105,
+        "y": 735,
+        "width": 370,
+        "height": 490
+      }
+    },
+    {
+      "id": "heart",
+      "title": "Inside the human heart",
+      "summary": "Watch the printed heart fill, squeeze and beat.",
+      "book": {
+        "id": "gruenberg",
+        "title": "Elementary Biology",
+        "author": "B. C. Gruenberg",
+        "year": 1919,
+        "subject": "Biology",
+        "source": "https://archive.org/details/elementarybiolog00grueuoft"
+      },
+      "page": {
+        "number": 186,
+        "image": "pages/heart-l.jpg",
+        "width": 1000,
+        "height": 1598
+      },
+      "figure": {
+        "name": "Fig. 69. Diagram of the human heart",
+        "x": 55,
+        "y": 420,
+        "width": 500,
+        "height": 465
+      }
+    },
+    {
+      "id": "loop",
+      "title": "The journey of the blood",
+      "summary": "Follow blood from the body to the lungs and back again.",
+      "book": {
+        "id": "gruenberg",
+        "title": "Elementary Biology",
+        "author": "B. C. Gruenberg",
+        "year": 1919,
+        "subject": "Biology",
+        "source": "https://archive.org/details/elementarybiolog00grueuoft"
+      },
+      "page": {
+        "number": 187,
+        "image": "pages/heart-r.jpg",
+        "width": 1000,
+        "height": 1598
+      },
+      "figure": {
+        "name": "Fig. 70. The double circulation of the blood",
+        "x": 520,
+        "y": 235,
+        "width": 420,
+        "height": 730
+      }
+    },
+    {
+      "id": "croc",
+      "title": "The Monkey and the Crocodile",
+      "summary": "The picture becomes a film. You choose what Monkey does.",
+      "book": {
+        "id": "babbitt",
+        "title": "Jataka Tales",
+        "author": "Ellen C. Babbitt",
+        "year": 1912,
+        "subject": "Stories",
+        "source": "https://archive.org/details/jatakatalesanima00babb"
+      },
+      "page": {
+        "number": 5,
+        "image": "pages/croc-r.jpg",
+        "width": 1000,
+        "height": 1368
+      },
+      "figure": {
+        "name": "“Why did you take me under water, Crocodile?”",
+        "x": 85,
+        "y": 385,
+        "width": 770,
+        "height": 300
+      }
+    }
+  ]
+}

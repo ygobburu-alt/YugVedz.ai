@@ -1,8 +1,8 @@
-# Living Textbook (prototype)
+# YugVedz.ai
 
-Scan a textbook page and explore it: move its figures, ask questions, follow a branching story, and take a short quiz. Learning support for neurodivergent students is part of the core design.
+Point a camera at a textbook page and the printed figure starts to move, right there on the paper. Ask it questions, change something and see what happens, stand it on your desk, and check what you learned. Learning support for neurodivergent students and students with low vision is part of the core design.
 
-**This is a mocked prototype.** Page recognition, tutor answers and the page library are simulated. There is no AI service, server or account.
+**Early version.** Page recognition and tracking are real, for the five pages in the library. Tutor answers, stories and quizzes are written in advance. There is no AI service, server or account yet. See [`temp/02-features.md`](temp/02-features.md) for exactly what is real.
 
 ## Run it
 
@@ -13,11 +13,13 @@ npm run dev
 
 Open http://localhost:5173. Cameras work on `localhost`; on a phone the app must be served over HTTPS.
 
-`npm test` checks the prism optics. `npm run build` type-checks and builds.
+To try scanning without a printed copy, open a page from the library on one screen and point another device's camera at it.
+
+`npm test` runs the checks. `npm run build` writes the lesson data, type-checks and builds.
 
 ## Read next
 
-The project context is in [`temp/`](temp): vision, features, neuroinclusion, experience, architecture, and content and media (including how to add sample videos).
+[`temp/`](temp): vision, features, neuroinclusion, experience, architecture, and content, sources and films.
 
 ## Deployment
 

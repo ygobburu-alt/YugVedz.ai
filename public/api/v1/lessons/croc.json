@@ -1,0 +1,99 @@
+{
+  "id": "croc",
+  "title": "The Monkey and the Crocodile",
+  "summary": "The picture becomes a film. You choose what Monkey does.",
+  "book": {
+    "id": "babbitt",
+    "title": "Jataka Tales",
+    "author": "Ellen C. Babbitt",
+    "year": 1912,
+    "subject": "Stories",
+    "source": "https://archive.org/details/jatakatalesanima00babb"
+  },
+  "page": {
+    "number": 5,
+    "image": "pages/croc-r.jpg",
+    "width": 1000,
+    "height": 1368
+  },
+  "figure": {
+    "name": "“Why did you take me under water, Crocodile?”",
+    "x": 85,
+    "y": 385,
+    "width": 770,
+    "height": 300
+  },
+  "steps": [],
+  "questions": [
+    {
+      "en": {
+        "question": "Why did you go with Crocodile?",
+        "answer": "He told me the fruit on the island was ripe. I wanted it so much that I did not stop to think."
+      },
+      "hi": {
+        "question": "तुम मगरमच्छ के साथ क्यों गए?",
+        "answer": "उसने कहा कि टापू पर फल पके हुए हैं। मुझे फल इतने चाहिए थे कि मैंने सोचा ही नहीं।"
+      },
+      "source": "come with me over to the island where the fruit is so ripe"
+    },
+    {
+      "en": {
+        "question": "Were you afraid?",
+        "answer": "Yes. I cannot swim, and I did not know what to do under the water."
+      },
+      "hi": {
+        "question": "क्या तुम डर गए थे?",
+        "answer": "हाँ। मुझे तैरना नहीं आता और पानी के नीचे मुझे समझ नहीं आया कि क्या करूँ।"
+      },
+      "source": "he did not know what to do under the water"
+    },
+    {
+      "en": {
+        "question": "Was your heart really in the tree?",
+        "answer": "No. It was with me all the time. I said that so he would take me home."
+      },
+      "hi": {
+        "question": "क्या तुम्हारा दिल सच में पेड़ पर था?",
+        "answer": "नहीं। वह हमेशा मेरे पास था। मैंने ऐसा इसलिए कहा ताकि वह मुझे घर ले जाए।"
+      },
+      "source": "left your heart back there in the tree"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why did Monkey ride on Crocodile’s back?",
+      "options": [
+        "To reach the ripe fruit",
+        "To learn to swim",
+        "To catch fish"
+      ],
+      "answer": 0,
+      "why": "Crocodile offered to carry him to the island where the fruit was ripe."
+    },
+    {
+      "q": "What did Crocodile’s mother want?",
+      "options": [
+        "A boat",
+        "A monkey’s heart",
+        "Some fruit"
+      ],
+      "answer": 1,
+      "why": "She wanted a monkey’s heart to eat. That was the real reason for the ride."
+    },
+    {
+      "q": "How did Monkey get home?",
+      "options": [
+        "He swam",
+        "He used a clever idea",
+        "A bird helped him"
+      ],
+      "answer": 1,
+      "why": "He said that his heart was in the tree, so Crocodile turned back."
+    }
+  ],
+  "recap": [
+    "Monkey wanted the fruit so much that he did not stop to think.",
+    "He got home by thinking clearly while he was afraid.",
+    "The story can end in different ways, depending on what we choose."
+  ]
+}
