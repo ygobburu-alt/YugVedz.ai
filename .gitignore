@@ -17,3 +17,6 @@ public/media/*.webm
 !public/media/heart.mp4
 !public/media/loop.mp4
 !public/media/croc.mp4
+# scans we may not republish
+private/
+public/hands/

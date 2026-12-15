@@ -24,7 +24,7 @@ function Films() {
       <div>
         <label htmlFor="film">Choose a page</label>
         <select id="film" value={id} onChange={(e) => setId(e.target.value as LessonId)}>
-          {LESSONS.map((x) => <option key={x.id} value={x.id}>{getBook(x.book).subject}: {x.title}</option>)}
+          {LESSONS.filter((x) => x.book !== 'lens').map((x) => <option key={x.id} value={x.id}>{getBook(x.book).subject}: {x.title}</option>)}
         </select>
         <h2>{l.title}</h2>
         <p>{l.summary}</p>

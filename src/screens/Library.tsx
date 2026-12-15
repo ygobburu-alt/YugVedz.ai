@@ -1,6 +1,6 @@
 import LessonCard from '../components/LessonCard'
 import SearchBox from '../components/SearchBox'
-import { BOOKS, LESSONS, pageFile, search } from '../content/lessons'
+import { BOOKS, LESSONS, pageFile, placeOf, search } from '../content/lessons'
 import { useProgress } from '../lib/saved'
 
 export default function Library({ query }: { query: string }) {
@@ -16,7 +16,7 @@ export default function Library({ query }: { query: string }) {
         </section>
       ) : (
         <>
-          <p className="lead">{BOOKS.length} books, {LESSONS.length} living pages. Open a book to read the pages, or go straight to a lesson.</p>
+          <p className="lead">{BOOKS.length} books, {LESSONS.length} living figures. Open a book to read the pages, or go straight to a lesson.</p>
           <ul className="shelf">
             {BOOKS.map((b) => {
               const mine = LESSONS.filter((l) => l.book === b.id)
@@ -26,7 +26,7 @@ export default function Library({ query }: { query: string }) {
                     <img src={pageFile(mine[0]).replace('.jpg', '-s.jpg')} alt="" />
                     <span className="label"><small>{b.subject}</small><strong>{b.title}</strong><small>{b.author}, {b.year}</small></span>
                   </a>
-                  <ul>{mine.map((l) => <li key={l.id}><a href={`#/lesson/${l.id}`}>{l.title}</a> <span className="muted">page {l.pageNo[l.side]}</span></li>)}</ul>
+                  <ul>{mine.map((l) => <li key={l.id}><a href={`#/lesson/${l.id}`}>{l.title}</a> <span className="muted">{placeOf(l).replace(/^Page/, 'page')}</span></li>)}</ul>
                 </li>
               )
             })}

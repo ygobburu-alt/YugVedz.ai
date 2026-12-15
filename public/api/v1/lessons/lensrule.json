@@ -1,0 +1,119 @@
+{
+  "id": "lensrule",
+  "title": "Lens: rays through the focus",
+  "summary": "Two ways to make a ray leave a lens parallel to the axis.",
+  "book": {
+    "id": "lens",
+    "title": "Convex Lens Practice Sheets",
+    "author": "YugVedz.ai",
+    "year": 2026,
+    "subject": "Physics",
+    "source": ""
+  },
+  "page": {
+    "number": 1,
+    "image": "pages/lens-l.jpg",
+    "width": 1000,
+    "height": 1137
+  },
+  "figure": {
+    "name": "Fig. 5.14. Rays that leave parallel to the axis",
+    "x": 74,
+    "y": 167,
+    "width": 862,
+    "height": 246
+  },
+  "steps": [
+    {
+      "title": "Through the first focus",
+      "en": "This ray passes through the first focus of a convex lens on its way in.",
+      "hi": "यह किरण उत्तल लेंस के पहले फोकस से होकर आती है।"
+    },
+    {
+      "title": "Out it goes, parallel",
+      "en": "The convex lens bends it inwards, so it leaves parallel to the axis.",
+      "hi": "उत्तल लेंस उसे अंदर की ओर मोड़ता है, इसलिए वह अक्ष के समांतर निकलती है।"
+    },
+    {
+      "title": "Towards the second focus",
+      "en": "A concave lens is thin in the middle. This ray is aimed at the focus on its far side.",
+      "hi": "अवतल लेंस बीच में पतला होता है। यह किरण उसके दूसरी ओर के फोकस की तरफ़ जा रही है।"
+    },
+    {
+      "title": "Parallel again",
+      "en": "The concave lens bends it outwards, so this ray also leaves parallel to the axis.",
+      "hi": "अवतल लेंस उसे बाहर की ओर मोड़ता है, इसलिए यह भी अक्ष के समांतर निकलती है।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "Why do we draw only two rays?",
+        "answer": "Every point sends out many rays, but two are enough to find where they meet. These two are chosen because their paths are easy to predict."
+      },
+      "hi": {
+        "question": "केवल दो किरणें क्यों बनाते हैं?",
+        "answer": "हर बिंदु से बहुत-सी किरणें निकलती हैं, पर वे कहाँ मिलती हैं यह जानने के लिए दो काफ़ी हैं। इन दोनों का रास्ता आसानी से पता चल जाता है।"
+      },
+      "source": "Two rays are enough to find the image."
+    },
+    {
+      "en": {
+        "question": "What is the focus?",
+        "answer": "It is the point where rays that arrive parallel to the axis meet after the lens. A lens has one on each side."
+      },
+      "hi": {
+        "question": "फोकस क्या है?",
+        "answer": "अक्ष के समांतर आने वाली किरणें लेंस के बाद जिस बिंदु पर मिलती हैं, वह फोकस है। लेंस के दोनों ओर एक-एक फोकस होता है।"
+      },
+      "source": "Parallel rays meet at the focus."
+    },
+    {
+      "en": {
+        "question": "What does a real image mean?",
+        "answer": "Light really meets there, so the image can be caught on a screen. A virtual image only seems to be there, so a screen stays blank."
+      },
+      "hi": {
+        "question": "वास्तविक प्रतिबिंब क्या होता है?",
+        "answer": "वहाँ प्रकाश सच में मिलता है, इसलिए वह पर्दे पर दिखता है। आभासी प्रतिबिंब केवल वहाँ होता हुआ लगता है, पर्दे पर नहीं आता।"
+      },
+      "source": "A real image can be caught on a screen."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A ray goes through the first focus of a convex lens. How does it leave?",
+      "options": [
+        "Parallel to the axis",
+        "Through the second focus",
+        "Straight on"
+      ],
+      "answer": 0,
+      "why": "Light from the focus always leaves parallel to the axis."
+    },
+    {
+      "q": "Which lens is thinner in the middle?",
+      "options": [
+        "Convex",
+        "Concave"
+      ],
+      "answer": 1,
+      "why": "A concave lens is thin in the middle and spreads light out."
+    },
+    {
+      "q": "A ray goes through the centre of a thin lens. What does it do?",
+      "options": [
+        "Goes straight on",
+        "Turns back",
+        "Stops"
+      ],
+      "answer": 0,
+      "why": "At the centre, a thin lens does not change the direction of the ray."
+    }
+  ],
+  "recap": [
+    "Convex: a ray through the first focus leaves parallel.",
+    "Concave: a ray aimed at the second focus leaves parallel.",
+    "These paths can also be followed backwards."
+  ]
+}

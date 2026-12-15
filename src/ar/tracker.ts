@@ -6,11 +6,32 @@ export type Pt = [number, number]
 /** Corners in order: top-left, top-right, bottom-right, bottom-left. */
 export type Quad = [Pt, Pt, Pt, Pt]
 export type Grey = { data: Float32Array; w: number; h: number }
-/** `ratio` is page height divided by width. */
-export type Template = { id: string; ratio: number; data: Float32Array }
+/** The print of one page, spread or figure. `ratio` is height divided by width. */
+export type Template = {
+  id: string
+  ratio: number
+  cols: number
+  rows: number
+  data: Float32Array
+  /** A blurred version on a coarse grid, for finding roughly where the print is. */
+  rough: { cols: number; rows: number; data: Float32Array }
+  /** The area covered, where a left page spans 0 to 1000 across and the right page 1000 to 2000. */
+  rect: [number, number, number, number]
+  /** Detail smaller than this share of the width is blurred. Pages of small text need more than figures. */
+  soft: number
+  /** Lessons whose figures lie in this area. */
+  lessons: string[]
+  spread: string
+}
 
-export const COLS = 33
-export const ROWS = 48
+const CELLS = 33 * 48
+/** Grid that keeps the cells of any shape roughly square. */
+const ROUGH_CELLS = 300
+export function grid(ratio: number, cells = CELLS) {
+  const cols = Math.round(Math.sqrt(cells / ratio))
+  return { cols, rows: Math.round(cells / cols) }
+}
+export const roughGrid = (ratio: number) => grid(ratio, ROUGH_CELLS)
 
 /** Homography taking the unit square to `q`, as [a,b,c,d,e,f,g,h] with the last term 1. */
 export function homography(q: Quad) {
@@ -49,7 +70,8 @@ function normalise(v: Float32Array) {
 }
 
 /** Removes slow lighting changes so shadows and paper colour matter less than print. */
-export function flatten(g: Grey, radius: number): Grey {
+export function flatten(g: Grey, radius: number, blur = radius / 9, even = false): Grey {
+  radius = Math.max(2, Math.round(radius))
   const { w, h, data } = g
   const sum = new Float64Array((w + 1) * (h + 1))
   for (let y = 0; y < h; y++) {
@@ -63,9 +85,15 @@ export function flatten(g: Grey, radius: number): Grey {
     const x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1), y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1)
     return (sum[y1 * (w + 1) + x1] - sum[y0 * (w + 1) + x1] - sum[y1 * (w + 1) + x0] + sum[y0 * (w + 1) + x0]) / ((x1 - x0) * (y1 - y0))
   }
-  const small = Math.max(1, Math.round(radius / 9))
+  const small = Math.max(1, Math.round(blur))
   const out = new Float32Array(w * h)
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) out[y * w + x] = box(x, y, small) - box(x, y, radius)
+  // On whole pages, strong edges, such as a white page on a dark table, must not drown out the print.
+  if (!even) return { data: out, w, h }
+  let size = 0
+  for (const v of out) size += Math.abs(v)
+  const knee = (size / out.length) * 0.8 || 1
+  for (let i = 0; i < out.length; i++) out[i] /= Math.abs(out[i]) + knee
   return { data: out, w, h }
 }
 
@@ -85,7 +113,7 @@ export function toGrey(source: CanvasImageSource, w: number, h: number): Grey {
   return { data, w, h }
 }
 
-export function sample(g: Grey, q: Quad): Float32Array {
+export function sample(g: Grey, q: Quad, COLS: number, ROWS: number): Float32Array {
   const m = homography(q)
   const out = new Float32Array(COLS * ROWS)
   for (let j = 0, i = 0; j < ROWS; j++)
@@ -99,16 +127,35 @@ export function sample(g: Grey, q: Quad): Float32Array {
   return normalise(out)
 }
 
-export const score = (g: Grey, q: Quad, t: Template) => {
-  const s = sample(g, q)
+export const score = (g: Grey, q: Quad, t: Pick<Template, 'cols' | 'rows' | 'data'>) => {
+  const s = sample(g, q, t.cols, t.rows)
   let dot = 0
   for (let i = 0; i < s.length; i++) dot += s[i] * t.data[i]
   return dot
 }
 
-export function makeTemplate(id: string, page: Grey): Template {
+/** Gets a camera picture ready to compare with a print that is `span` pixels wide in it. */
+export const prepare = (g: Grey, span: number, soft: number) => flatten(g, span / 8, span * soft, soft > 1 / 70)
+
+export function makeTemplate(page: Grey, about: Pick<Template, 'id' | 'rect' | 'lessons' | 'spread' | 'soft'>): Template {
   const { w, h } = page
-  return { id, ratio: h / w, data: sample(flatten(page, Math.round(w / 8)), [[0, 0], [w, 0], [w, h], [0, h]]) }
+  const ratio = h / w
+  const { cols, rows } = grid(ratio)
+  const r = roughGrid(ratio), whole: Quad = [[0, 0], [w, 0], [w, h], [0, h]]
+  return {
+    ...about, ratio, cols, rows,
+    data: sample(prepare(page, w, about.soft), whole, cols, rows),
+    rough: { ...r, data: sample(flatten(page, w / 5, w / 30, true), whole, r.cols, r.rows) },
+  }
+}
+
+/** Prints that were measured in advance are stored as one signed byte per cell. */
+export function unpackPrint(text: string) {
+  return normalise(Float32Array.from(atob(text), (c) => (c.charCodeAt(0) << 24) >> 24))
+}
+export function packPrint(data: Float32Array) {
+  const top = data.reduce((m, v) => Math.max(m, Math.abs(v)), 1e-9)
+  return btoa(Array.from(data, (v) => String.fromCharCode(Math.round((v / top) * 127) & 255)).join(''))
 }
 
 const shift = (q: Quad, f: (p: Pt, i: number) => Pt) => q.map(f) as Quad
@@ -136,7 +183,7 @@ function moves(q: Quad, s: number): Quad[] {
 }
 
 /** Hill climb from `start`. Returns the best outline found and its match, from -1 to 1. */
-export function refine(g: Grey, start: Quad, t: Template, step: number, min = 0.4, limit = 60) {
+export function refine(g: Grey, start: Quad, t: Pick<Template, 'cols' | 'rows' | 'data'>, step: number, min = 0.4, limit = 60) {
   let quad = start
   let best = score(g, quad, t)
   for (let n = 0; n < limit && step >= min; n++) {
@@ -154,30 +201,64 @@ export function refine(g: Grey, start: Quad, t: Template, step: number, min = 0.
   return { quad, score: best }
 }
 
-/** Compares the outlined area with every page, then refines the most promising ones. */
-export function recognise(g: Grey, guide: Quad, pages: Template[]) {
-  const span = Math.hypot(guide[1][0] - guide[0][0], guide[1][1] - guide[0][1])
+/**
+ * Compares the area around `centre` with each print: first blurred, to find roughly where it is,
+ * then in detail for the most promising ones. `raw` is the camera picture before flattening.
+ */
+export function recognise(raw: Grey, centre: Pt, widthFor: (ratio: number) => number, pages: Template[]) {
+  const made = new Map<string, Grey>()
+  const view = (span: number, rough: boolean, soft = 0) => {
+    const key = `${Math.round(span / 12)}${rough}${soft}`
+    if (!made.has(key)) made.set(key, rough ? flatten(raw, span / 5, span / 30, true) : prepare(raw, span, soft))
+    return made.get(key)!
+  }
   const tries = pages.map((t) => {
-    let best = { quad: guide, score: -1 }
-    const ox = (guide[0][0] + guide[2][0]) / 2, oy = (guide[0][1] + guide[2][1]) / 2
+    const span = widthFor(t.ratio), g = view(span, true)
+    let best = { quad: null as unknown as Quad, score: -2 }
     // People rarely hold the page exactly in the frame, so try it smaller, larger and off centre.
-    for (const k of [0.8, 0.89, 0.98, 1.08, 1.2, 1.33])
-      for (const dx of [-0.1, -0.05, 0, 0.05, 0.1])
-        for (const dy of [-0.1, -0.05, 0, 0.05, 0.1]) {
+    for (const k of [0.72, 0.8, 0.89, 0.98, 1.08, 1.2, 1.33])
+      for (const dx of [-0.16, -0.08, 0, 0.08, 0.16])
+        for (const dy of [-0.16, -0.08, 0, 0.08, 0.16]) {
           const w = (span * k) / 2, h = w * t.ratio
-          const cx = ox + dx * span, cy = oy + dy * span
+          const cx = centre[0] + dx * span, cy = centre[1] + dy * span
           const q: Quad = [[cx - w, cy - h], [cx + w, cy - h], [cx + w, cy + h], [cx - w, cy + h]]
-          const s = score(g, q, t)
+          const s = score(g, q, t.rough)
           if (s > best.score) best = { quad: q, score: s }
         }
-    return { t, ...best }
+    return { t, span, ...best }
   })
   tries.sort((a, b) => b.score - a.score)
-  return tries
+  const [first, second] = tries
+    .slice(0, 4)
+    .map((x) => ({ ...x, ...refine(view(x.span, true), x.quad, x.t.rough, x.span / 20, x.span / 120, 30) }))
+    .sort((a, b) => b.score - a.score)
     .slice(0, 3)
-    .map((x) => ({ id: x.t.id, ...refine(g, x.quad, x.t, span / 24) }))
-    .sort((a, b) => b.score - a.score)[0]
+    .map((x) => ({ t: x.t, span: x.span, ...refine(view(x.span, false, x.t.soft), x.quad, x.t, x.span / 50, 0.3, 30) }))
+    .filter((x) => plausible(x.quad, x.t.ratio))
+    .sort((a, b) => b.score - a.score)
+  if (!first) return null
+  // Two ray diagrams can look alike. Wait for a clearer view rather than guess.
+  if (!first) return null
+  if (second && first.score - second.score < 0.04 && !first.t.lessons.some((l) => second.t.lessons.includes(l))) return null
+  return first
 }
 
-export const FOUND = 0.5
+/** False when the corners could not be a flat page held at a sensible angle. */
+export function plausible(q: Quad, ratio: number) {
+  const side = (a: number, b: number) => Math.hypot(q[a][0] - q[b][0], q[a][1] - q[b][1])
+  const [top, right, bottom, left] = [side(0, 1), side(1, 2), side(2, 3), side(3, 0)]
+  const even = (a: number, b: number) => Math.max(a, b) < Math.min(a, b) * 1.5
+  const shape = (left + right) / (top + bottom) / ratio
+  if (!even(top, bottom) || !even(left, right) || shape < 0.55 || shape > 1.45) return false
+  // Every corner should be within about 30 degrees of square.
+  return q.every((p, i) => {
+    const a = q[(i + 1) % 4], b = q[(i + 3) % 4]
+    const ux = a[0] - p[0], uy = a[1] - p[1], vx = b[0] - p[0], vy = b[1] - p[1]
+    return Math.abs(ux * vx + uy * vy) < 0.5 * Math.hypot(ux, uy) * Math.hypot(vx, vy)
+  })
+}
+
+export const FOUND = 0.56
+/** A match this good is taken at once; weaker ones are first compared with every other print. */
+export const SURE = 0.75
 export const LOST = 0.34

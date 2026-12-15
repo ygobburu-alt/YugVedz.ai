@@ -35,7 +35,7 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
       <div className={`spread ${big ? 'big' : ''}`} tabIndex={big ? 0 : undefined} role="group" aria-label="Open book">
         {(['l', 'r'] as Side[]).map((side) => (
           <div key={side} className={`leaf ${side}`}>
-            <img src={pageFile(lesson, side)} alt={`Scanned page ${lesson.pageNo[side]} of ${book.title}`} width={1000} height={lesson.height} />
+            <img src={pageFile(lesson, side)} alt={`Page ${lesson.pageNo[side]} of ${book.title}`} width={1000} height={lesson.height} />
             {figures && here.filter((l) => l.side === side).map((l) => (
               <a key={l.id} className="spot" href={`#/lesson/${l.id}`} aria-label={`Bring to life: ${l.figName}`}
                 style={{ left: `${l.fig[0] / 10}%`, top: `${(l.fig[1] / l.height) * 100}%`, width: `${l.fig[2] / 10}%`, height: `${(l.fig[3] / l.height) * 100}%` }}>
@@ -60,7 +60,7 @@ export default function Reader({ lesson }: { lesson: Lesson }) {
         <button className="btn quiet" aria-pressed={figures} onClick={() => setFigures(!figures)}>{figures ? 'Hide figure marks' : 'Show figure marks'}</button>
         <button className="btn quiet" aria-pressed={text} onClick={() => setText(!text)}>{text ? 'Hide text version' : 'Text version'}</button>
       </div>
-      <p className="fine">{book.author}, {book.year}. Public domain. <a href={book.source}>See the original scan on the Internet Archive</a></p>
+      <p className="fine">{book.source ? <>{book.author}, {book.year}. Public domain. <a href={book.source}>See the original scan on the Internet Archive</a></> : 'Drawn by YugVedz.ai. The diagrams match Figs. 5.14 to 5.19 of the textbook chapter on lenses, so the camera recognises both.'}</p>
     </div>
   )
 }

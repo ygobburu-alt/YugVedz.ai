@@ -129,6 +129,162 @@
         "width": 770,
         "height": 300
       }
+    },
+    {
+      "id": "lens1",
+      "title": "Lens: object inside F",
+      "summary": "Hold an object very close and the lens becomes a magnifying glass.",
+      "book": {
+        "id": "lens",
+        "title": "Convex Lens Practice Sheets",
+        "author": "YugVedz.ai",
+        "year": 2026,
+        "subject": "Physics",
+        "source": ""
+      },
+      "page": {
+        "number": 1,
+        "image": "pages/lens-l.jpg",
+        "width": 1000,
+        "height": 1137
+      },
+      "figure": {
+        "name": "Fig. 5.15. Object between the lens and F",
+        "x": 594,
+        "y": 725,
+        "width": 341,
+        "height": 168
+      }
+    },
+    {
+      "id": "lens2",
+      "title": "Lens: object at F",
+      "summary": "Put an object exactly at the focus and the rays leave side by side.",
+      "book": {
+        "id": "lens",
+        "title": "Convex Lens Practice Sheets",
+        "author": "YugVedz.ai",
+        "year": 2026,
+        "subject": "Physics",
+        "source": ""
+      },
+      "page": {
+        "number": 1,
+        "image": "pages/lens-l.jpg",
+        "width": 1000,
+        "height": 1137
+      },
+      "figure": {
+        "name": "Fig. 5.16. Object at F",
+        "x": 594,
+        "y": 919,
+        "width": 341,
+        "height": 173
+      }
+    },
+    {
+      "id": "lens3",
+      "title": "Lens: object between F and 2F",
+      "summary": "See how a projector makes a bigger picture.",
+      "book": {
+        "id": "lens",
+        "title": "Convex Lens Practice Sheets",
+        "author": "YugVedz.ai",
+        "year": 2026,
+        "subject": "Physics",
+        "source": ""
+      },
+      "page": {
+        "number": 2,
+        "image": "pages/lens-r.jpg",
+        "width": 1000,
+        "height": 1137
+      },
+      "figure": {
+        "name": "Fig. 5.17. Object between F and 2F",
+        "x": 184,
+        "y": 165,
+        "width": 636,
+        "height": 186
+      }
+    },
+    {
+      "id": "lens4",
+      "title": "Lens: object at 2F",
+      "summary": "Find the one place where the image is exactly the same size.",
+      "book": {
+        "id": "lens",
+        "title": "Convex Lens Practice Sheets",
+        "author": "YugVedz.ai",
+        "year": 2026,
+        "subject": "Physics",
+        "source": ""
+      },
+      "page": {
+        "number": 2,
+        "image": "pages/lens-r.jpg",
+        "width": 1000,
+        "height": 1137
+      },
+      "figure": {
+        "name": "Fig. 5.18. Object at 2F",
+        "x": 184,
+        "y": 525,
+        "width": 636,
+        "height": 182
+      }
+    },
+    {
+      "id": "lens5",
+      "title": "Lens: object beyond 2F",
+      "summary": "See how a camera and your eye make a small picture.",
+      "book": {
+        "id": "lens",
+        "title": "Convex Lens Practice Sheets",
+        "author": "YugVedz.ai",
+        "year": 2026,
+        "subject": "Physics",
+        "source": ""
+      },
+      "page": {
+        "number": 2,
+        "image": "pages/lens-r.jpg",
+        "width": 1000,
+        "height": 1137
+      },
+      "figure": {
+        "name": "Fig. 5.19. Object beyond 2F",
+        "x": 184,
+        "y": 877,
+        "width": 636,
+        "height": 182
+      }
+    },
+    {
+      "id": "lensrule",
+      "title": "Lens: rays through the focus",
+      "summary": "Two ways to make a ray leave a lens parallel to the axis.",
+      "book": {
+        "id": "lens",
+        "title": "Convex Lens Practice Sheets",
+        "author": "YugVedz.ai",
+        "year": 2026,
+        "subject": "Physics",
+        "source": ""
+      },
+      "page": {
+        "number": 1,
+        "image": "pages/lens-l.jpg",
+        "width": 1000,
+        "height": 1137
+      },
+      "figure": {
+        "name": "Fig. 5.14. Rays that leave parallel to the axis",
+        "x": 74,
+        "y": 167,
+        "width": 862,
+        "height": 246
+      }
     }
   ]
 }

@@ -13,6 +13,12 @@ Scans come from the Internet Archive. All three books are old enough to be in th
 
 NCERT or other current textbook pages are not used, because republishing them needs permission.
 
+## The lens pages
+
+The textbook spread with Figs. 5.14 to 5.19 is under copyright, so its picture is not in the repository or on the site. It is kept in `private/`, which git ignores. The app ships only a coarse fingerprint of it (`src/content/lens-prints.json`, about 560 grey values per diagram plus a blurred copy), enough to recognise the print and not enough to read it. The practice sheets in the library are our own drawings.
+
+To make fingerprints again: `node tools/lens-prints.mjs private/lens-page.png` with the dev server running. `tools/lens-test.mjs` films the scan with a moving camera and checks the right diagram is found.
+
 ## Films
 `public/media/*.mp4`: 720 x 1280, 43 to 60 seconds, 9 to 12 MB, captions in the picture. They are rendered by the app's own AR engine on a computer-made desk. They are **not** phone recordings. Narration uses the Windows "Heera" voice; check Microsoft's terms, or record a person, before public or commercial release.
 

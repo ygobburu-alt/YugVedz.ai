@@ -11,7 +11,10 @@ src/
   ar/figures.ts      draws each moving figure in page coordinates
   ar/desk.ts         3D book and desk
   ar/models.ts       prism, pendulum, heart, paper theatre
-  ar/stages.tsx      camera, 3D and flat views, all using the same drawing
+  ar/camera.tsx      live camera: which figure is in view, following it, hands
+  ar/hands.ts        hand tracking on the device (MediaPipe Hands, Apache-2.0)
+  ar/popup.ts        stands the 3D lens and candle out of the printed figure
+  ar/stages.tsx      3D and flat views, all using the same drawing
   screens/           Home, Library, Reader, Player, Teach
   support/           learning-support settings
 tools/               development only: films, API files, tracking test, screenshots

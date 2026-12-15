@@ -1,0 +1,120 @@
+{
+  "id": "lens5",
+  "title": "Lens: object beyond 2F",
+  "summary": "See how a camera and your eye make a small picture.",
+  "book": {
+    "id": "lens",
+    "title": "Convex Lens Practice Sheets",
+    "author": "YugVedz.ai",
+    "year": 2026,
+    "subject": "Physics",
+    "source": ""
+  },
+  "page": {
+    "number": 2,
+    "image": "pages/lens-r.jpg",
+    "width": 1000,
+    "height": 1137
+  },
+  "figure": {
+    "name": "Fig. 5.19. Object beyond 2F",
+    "x": 184,
+    "y": 877,
+    "width": 636,
+    "height": 182
+  },
+  "steps": [
+    {
+      "title": "Place the object",
+      "en": "The object is farther away than 2F.",
+      "hi": "वस्तु 2F से भी दूर है।"
+    },
+    {
+      "title": "First ray",
+      "en": "One ray leaves the tip parallel to the axis. The lens bends it down through the focus on the far side.",
+      "hi": "एक किरण सिरे से अक्ष के समांतर चलती है। लेंस उसे मोड़कर फोकस से होकर भेजता है।"
+    },
+    {
+      "title": "Second ray",
+      "en": "Another ray goes through the centre of the lens. It carries straight on.",
+      "hi": "दूसरी किरण लेंस के केंद्र से होकर जाती है। वह सीधी चलती रहती है।"
+    },
+    {
+      "title": "Smaller and upside down",
+      "en": "The rays meet between F and 2F. The image is real, upside down and smaller, as in a camera or your eye.",
+      "hi": "किरणें F और 2F के बीच मिलती हैं। प्रतिबिंब वास्तविक, उल्टा और छोटा है, जैसे कैमरे या आँख में।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "Why do we draw only two rays?",
+        "answer": "Every point sends out many rays, but two are enough to find where they meet. These two are chosen because their paths are easy to predict."
+      },
+      "hi": {
+        "question": "केवल दो किरणें क्यों बनाते हैं?",
+        "answer": "हर बिंदु से बहुत-सी किरणें निकलती हैं, पर वे कहाँ मिलती हैं यह जानने के लिए दो काफ़ी हैं। इन दोनों का रास्ता आसानी से पता चल जाता है।"
+      },
+      "source": "Two rays are enough to find the image."
+    },
+    {
+      "en": {
+        "question": "What is the focus?",
+        "answer": "It is the point where rays that arrive parallel to the axis meet after the lens. A lens has one on each side."
+      },
+      "hi": {
+        "question": "फोकस क्या है?",
+        "answer": "अक्ष के समांतर आने वाली किरणें लेंस के बाद जिस बिंदु पर मिलती हैं, वह फोकस है। लेंस के दोनों ओर एक-एक फोकस होता है।"
+      },
+      "source": "Parallel rays meet at the focus."
+    },
+    {
+      "en": {
+        "question": "What does a real image mean?",
+        "answer": "Light really meets there, so the image can be caught on a screen. A virtual image only seems to be there, so a screen stays blank."
+      },
+      "hi": {
+        "question": "वास्तविक प्रतिबिंब क्या होता है?",
+        "answer": "वहाँ प्रकाश सच में मिलता है, इसलिए वह पर्दे पर दिखता है। आभासी प्रतिबिंब केवल वहाँ होता हुआ लगता है, पर्दे पर नहीं आता।"
+      },
+      "source": "A real image can be caught on a screen."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "The object is beyond 2F. Where do the rays meet?",
+      "options": [
+        "Between F and 2F",
+        "Beyond 2F",
+        "Nowhere"
+      ],
+      "answer": 0,
+      "why": "The farther the object, the closer its image comes to F."
+    },
+    {
+      "q": "Which of these works this way?",
+      "options": [
+        "A camera",
+        "A magnifying glass",
+        "A searchlight"
+      ],
+      "answer": 0,
+      "why": "A camera makes a small, real image of something far away."
+    },
+    {
+      "q": "A ray goes through the centre of a thin lens. What does it do?",
+      "options": [
+        "Goes straight on",
+        "Turns back",
+        "Stops"
+      ],
+      "answer": 0,
+      "why": "At the centre, a thin lens does not change the direction of the ray."
+    }
+  ],
+  "recap": [
+    "Object beyond 2F: the image is between F and 2F.",
+    "It is real, upside down and smaller.",
+    "Cameras and eyes work this way."
+  ]
+}

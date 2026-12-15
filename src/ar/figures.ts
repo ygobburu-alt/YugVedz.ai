@@ -1,5 +1,6 @@
 // Draws each lesson on top of its printed figure, in page units (page width = 1000).
 // The same code runs on the 3D book, on the flat page, on the live camera, and in the videos.
+import { lens } from './lens2d'
 import type { Place } from '../content/film'
 import type { Lesson, LessonId } from '../content/lessons'
 import { COLOURS, ENTRY, MATERIALS, PRINTED, WORLDS, indexFor, lampDirection, meanIndex, swingPeriod, trace } from '../lib/optics'
@@ -24,16 +25,23 @@ export const DEFAULT_WHATIF: Record<LessonId, WhatIf> = {
   heart: { on: false, value: 70, choice: 'rest' },
   loop: { on: false, value: 70, choice: 'rest' },
   croc: { on: false, value: 0, choice: '' },
+  // Object distance, as a percentage of the focal length.
+  lensrule: { on: false, value: 100, choice: '' },
+  lens1: { on: false, value: 65, choice: '' },
+  lens2: { on: false, value: 100, choice: '' },
+  lens3: { on: false, value: 171, choice: '' },
+  lens4: { on: false, value: 200, choice: '' },
+  lens5: { on: false, value: 233, choice: '' },
 }
 
 type Ctx = CanvasRenderingContext2D
 const TAU = Math.PI * 2
-const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t) }
+export const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t) }
 const PAPER = '#f6ecc9'
 const BLUE = '#2d6fd0', RED = '#d8343f'
 const SAFE_LOW = '#0072b2', SAFE_HIGH = '#e69f00'
 
-function line(c: Ctx, pts: { x: number; y: number }[], upto = 1) {
+export function line(c: Ctx, pts: { x: number; y: number }[], upto = 1) {
   let total = 0
   const len = pts.slice(1).map((p, i) => { const l = Math.hypot(p.x - pts[i].x, p.y - pts[i].y); total += l; return l })
   let left = total * upto
@@ -47,7 +55,7 @@ function line(c: Ctx, pts: { x: number; y: number }[], upto = 1) {
   c.stroke()
 }
 
-function tag(c: Ctx, text: string, x: number, y: number, size = 19, colour = '#17204a') {
+export function tag(c: Ctx, text: string, x: number, y: number, size = 19, colour = '#17204a') {
   c.font = `600 ${size}px "Lexend Variable", sans-serif`
   const w = c.measureText(text).width + size * 0.9
   c.fillStyle = '#fffdf6'
@@ -413,7 +421,7 @@ function croc(c: Ctx, l: Lesson, f: Frame, art: Art) {
   c.strokeStyle = '#17204a'; c.lineWidth = 4; c.beginPath(); c.roundRect(x + 2, y + 2, w - 4, h - 4, 12); c.stroke()
 }
 
-const DRAW = { light, swing, heart, loop, croc }
+const DRAW = { light, swing, heart, loop, croc, lensrule: lens, lens1: lens, lens2: lens, lens3: lens, lens4: lens, lens5: lens }
 
 /** Clears and redraws a canvas that covers exactly the printed figure. */
 export function drawFigure(canvas: HTMLCanvasElement, l: Lesson, f: Frame, art: Art) {

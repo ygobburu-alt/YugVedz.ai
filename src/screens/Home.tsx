@@ -1,6 +1,6 @@
 import LessonCard from '../components/LessonCard'
 import SearchBox from '../components/SearchBox'
-import { LESSONS } from '../content/lessons'
+import { LESSONS, getLesson } from '../content/lessons'
 import { ModeSwitches } from '../support/SupportPanel'
 import { useSupport } from '../support/SupportContext'
 
@@ -17,7 +17,7 @@ export default function Home() {
           <p className="lead">Point your camera at a page. The printed figure starts to move, right there on the paper, and a tutor explains it in English or Hindi.</p>
           <div className="row">
             <a className="btn big" href="#/scan">Scan a page</a>
-            <a className="btn big quiet" href="#/lesson/light">Try a practice book</a>
+            <a className="btn big quiet" href="#/play/lens3">Play with your hands</a>
           </div>
           <p className="muted">Free for students. Nothing to install, and no account.</p>
         </div>
@@ -28,7 +28,7 @@ export default function Home() {
 
       <section aria-labelledby="pages">
         <div className="head"><h2 id="pages">Pages you can open now</h2><a href="#/library">See the library</a></div>
-        <div className="cards">{LESSONS.map((l) => <LessonCard key={l.id} lesson={l} />)}</div>
+        <div className="cards">{[getLesson('lens3')!, ...LESSONS.filter((l) => l.book !== 'lens')].map((l) => <LessonCard key={l.id} lesson={l} />)}</div>
       </section>
 
       <section className="two" aria-labelledby="words">

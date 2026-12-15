@@ -41,6 +41,7 @@ export default function App() {
   const ar =
     screen === 'scan' ? <Player key="scan" source="camera" onSupport={support} />
     : lesson && screen === 'camera' ? <Player key={hash} source="camera" start={lesson} onSupport={support} />
+    : lesson && screen === 'play' ? <Player key={hash} source="camera" start={lesson} play onSupport={support} />
     : lesson && screen === 'lesson' ? <Player key={hash} source="book" start={lesson} onSupport={support} />
     : lesson && screen === 'embed' ? <Player key={hash} source="book" start={lesson} onSupport={support} embed />
     : null

@@ -2,9 +2,13 @@
 import * as THREE from 'three'
 import { getLesson, type LessonId } from '../content/lessons'
 import { COLOURS, MATERIALS, indexFor, trace, type Tri } from '../lib/optics'
+import { F, buildBench } from './lens3d'
+import { isLens } from '../lib/lens'
 import { inkOf, squeeze, swingAngle, type Art, type Frame } from './figures'
 
-export type Model = { group: THREE.Group; pageScale: number; deskScale: number; update: (f: Frame) => void }
+export type Model = { group: THREE.Group; pageScale: number; deskScale: number; update: (f: Frame) => void
+  /** Something the student can slide: its position at 0 and at 100 on the what-if scale. */
+  slide?: { object: THREE.Object3D; from: THREE.Vector3; to: THREE.Vector3; min: number; max: number } }
 
 const std = (color: string, roughness = 0.5, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...extra })
 function mesh(g: THREE.BufferGeometry, m: THREE.Material, parent: THREE.Object3D, shadow = true) {
@@ -199,9 +203,19 @@ function theatre(art: Art): Model {
   }
 }
 
+function lens(): Model {
+  const b = buildBench()
+  return {
+    group: b.group, pageScale: 0.3, deskScale: 0.82,
+    slide: { object: b.candle, from: new THREE.Vector3(0, 0.49, 0), to: new THREE.Vector3(-F, 0.49, 0), min: 40, max: 300 },
+    update: (f) => b.set(f.whatIf.value / 100, { clock: f.clock, still: f.still }),
+  }
+}
+
 export function buildModel(id: LessonId, art: Art): Model {
   if (id === 'light') return prism()
   if (id === 'swing') return pendulum()
   if (id === 'croc') return theatre(art)
+  if (isLens(id)) return lens()
   return heart()
 }

@@ -85,7 +85,7 @@ export class Desk {
   private lesson: Lesson
   private ratio: number
   private book = new THREE.Group()
-  private model: Model
+  model: Model
   private figure: HTMLCanvasElement
   private figureMap: THREE.CanvasTexture
   private overlay: THREE.Mesh
@@ -239,12 +239,37 @@ export class Desk {
 
   /** Share of the height hidden by controls at the bottom; the picture moves up to stay in view. */
   covered = 0
+  lifted = false
 
   resize(w: number, h: number, dpr = 1) {
     this.renderer.setPixelRatio(dpr)
     this.renderer.setSize(w, h, false)
     this.camera.aspect = w / h
+    // Over the camera, lift the model clear of the caption.
+    if (this.lifted) this.camera.setViewOffset(w, h, 0, h * 0.1, w, h)
     this.camera.updateProjectionMatrix()
+  }
+
+  private onScreen(p: THREE.Vector3): [number, number] {
+    const v = p.project(this.camera), s = this.renderer.getSize(new THREE.Vector2())
+    return [((v.x + 1) / 2) * s.x, ((1 - v.y) / 2) * s.y]
+  }
+
+  /** Pixels from a point to the part of the model that can be slid along. */
+  slideDistance([x, y]: [number, number]) {
+    const s = this.model.slide
+    if (!s) return Infinity
+    const [a, b] = this.onScreen(s.object.getWorldPosition(new THREE.Vector3()))
+    return Math.hypot(x - a, y - b)
+  }
+
+  /** The what-if value for a point before limits, measured along the model's rail as it appears on screen. */
+  slideValue([x, y]: [number, number]) {
+    const s = this.model.slide!
+    const a = this.onScreen(this.model.group.localToWorld(s.from.clone())), b = this.onScreen(this.model.group.localToWorld(s.to.clone()))
+    const dx = b[0] - a[0], dy = b[1] - a[1]
+    const t = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)
+    return t * 100
   }
 
   /** Corners of the target page in screen pixels, for checking the tracker. */
@@ -282,7 +307,7 @@ export class Desk {
     // Camera: over the whole page while searching, then closer to the figure.
     const tall = Math.max(1, 0.78 / this.camera.aspect)
     const target = this.focus()
-    const near = this.lesson.id === 'loop' ? 1.5 : this.lesson.id === 'swing' ? 1.12 : this.lesson.id === 'light' ? 0.84 : 1.02
+    const near = this.lesson.fig[2] < 400 && this.lesson.spread === 'lens' ? 0.62 : this.lesson.spread === 'lens' ? 0.98 : this.lesson.id === 'loop' ? 1.5 : this.lesson.id === 'swing' ? 1.12 : this.lesson.id === 'light' ? 0.84 : 1.02
     const pageX = this.lesson.side === 'r' ? 0.5 : -0.5
     const a = { at: new THREE.Vector3(pageX * 0.8, 0, 0.02), from: new THREE.Vector3(pageX * 0.55, 2.5 * tall, 1.05 * tall) }
     const c = { at: target.clone().add(new THREE.Vector3(0, 0.05 * b.model, 0.1)), from: target.clone().add(new THREE.Vector3(-0.1, near * tall * (1 - 0.22 * b.model), near * 0.62 * tall * (1 + 0.3 * b.model))) }

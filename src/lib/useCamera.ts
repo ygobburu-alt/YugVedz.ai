@@ -5,6 +5,8 @@ export type CameraState = 'off' | 'starting' | 'on' | 'unavailable'
 export function useCamera(active: boolean) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [state, setState] = useState<CameraState>('off')
+  /** True for a camera that faces away from the user. Laptops do not say, so they count as facing the user. */
+  const [rear, setRear] = useState(false)
 
   useEffect(() => {
     if (!active) {
@@ -17,11 +19,12 @@ export function useCamera(active: boolean) {
     ;(async () => {
       try {
         const s = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
+          video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
           audio: false,
         })
         if (cancelled) return s.getTracks().forEach((t) => t.stop())
         stream = s
+        setRear(s.getVideoTracks()[0]?.getSettings().facingMode === 'environment')
         if (videoRef.current) {
           videoRef.current.srcObject = s
           await videoRef.current.play()
@@ -37,5 +40,5 @@ export function useCamera(active: boolean) {
     }
   }, [active])
 
-  return { videoRef, state }
+  return { videoRef, state, rear }
 }

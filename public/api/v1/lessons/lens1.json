@@ -1,0 +1,119 @@
+{
+  "id": "lens1",
+  "title": "Lens: object inside F",
+  "summary": "Hold an object very close and the lens becomes a magnifying glass.",
+  "book": {
+    "id": "lens",
+    "title": "Convex Lens Practice Sheets",
+    "author": "YugVedz.ai",
+    "year": 2026,
+    "subject": "Physics",
+    "source": ""
+  },
+  "page": {
+    "number": 1,
+    "image": "pages/lens-l.jpg",
+    "width": 1000,
+    "height": 1137
+  },
+  "figure": {
+    "name": "Fig. 5.15. Object between the lens and F",
+    "x": 594,
+    "y": 725,
+    "width": 341,
+    "height": 168
+  },
+  "steps": [
+    {
+      "title": "Place the object",
+      "en": "The object is between the lens and its focus, F. It is very close to the lens.",
+      "hi": "वस्तु लेंस और फोकस F के बीच है। वह लेंस के बहुत पास है।"
+    },
+    {
+      "title": "First ray",
+      "en": "One ray leaves the tip parallel to the axis. The lens bends it through the focus on the far side.",
+      "hi": "एक किरण सिरे से अक्ष के समांतर चलती है। लेंस उसे मोड़कर फोकस से होकर भेजता है।"
+    },
+    {
+      "title": "Second ray",
+      "en": "Another ray goes through the centre of the lens. It carries straight on.",
+      "hi": "दूसरी किरण लेंस के केंद्र से होकर जाती है। वह सीधी चलती रहती है।"
+    },
+    {
+      "title": "A magnifying glass",
+      "en": "After the lens the rays spread apart. Traced back, they seem to come from a bigger, upright image. It is virtual.",
+      "hi": "लेंस के बाद किरणें फैल जाती हैं। पीछे बढ़ाने पर वे एक बड़े और सीधे प्रतिबिंब से आती लगती हैं। यह आभासी है।"
+    }
+  ],
+  "questions": [
+    {
+      "en": {
+        "question": "Why do we draw only two rays?",
+        "answer": "Every point sends out many rays, but two are enough to find where they meet. These two are chosen because their paths are easy to predict."
+      },
+      "hi": {
+        "question": "केवल दो किरणें क्यों बनाते हैं?",
+        "answer": "हर बिंदु से बहुत-सी किरणें निकलती हैं, पर वे कहाँ मिलती हैं यह जानने के लिए दो काफ़ी हैं। इन दोनों का रास्ता आसानी से पता चल जाता है।"
+      },
+      "source": "Two rays are enough to find the image."
+    },
+    {
+      "en": {
+        "question": "What is the focus?",
+        "answer": "It is the point where rays that arrive parallel to the axis meet after the lens. A lens has one on each side."
+      },
+      "hi": {
+        "question": "फोकस क्या है?",
+        "answer": "अक्ष के समांतर आने वाली किरणें लेंस के बाद जिस बिंदु पर मिलती हैं, वह फोकस है। लेंस के दोनों ओर एक-एक फोकस होता है।"
+      },
+      "source": "Parallel rays meet at the focus."
+    },
+    {
+      "en": {
+        "question": "What does a real image mean?",
+        "answer": "Light really meets there, so the image can be caught on a screen. A virtual image only seems to be there, so a screen stays blank."
+      },
+      "hi": {
+        "question": "वास्तविक प्रतिबिंब क्या होता है?",
+        "answer": "वहाँ प्रकाश सच में मिलता है, इसलिए वह पर्दे पर दिखता है। आभासी प्रतिबिंब केवल वहाँ होता हुआ लगता है, पर्दे पर नहीं आता।"
+      },
+      "source": "A real image can be caught on a screen."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where do you hold an object to use the lens as a magnifying glass?",
+      "options": [
+        "Inside F",
+        "At 2F",
+        "Far beyond 2F"
+      ],
+      "answer": 0,
+      "why": "Only inside F does a convex lens give an upright, bigger, virtual image."
+    },
+    {
+      "q": "Can this image be caught on a screen?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "why": "The rays never really meet, so the image is virtual."
+    },
+    {
+      "q": "A ray goes through the centre of a thin lens. What does it do?",
+      "options": [
+        "Goes straight on",
+        "Turns back",
+        "Stops"
+      ],
+      "answer": 0,
+      "why": "At the centre, a thin lens does not change the direction of the ray."
+    }
+  ],
+  "recap": [
+    "Object inside F: the image is virtual, upright and bigger.",
+    "The rays only seem to meet, on the same side as the object.",
+    "This is how a magnifying glass works."
+  ]
+}

@@ -43,7 +43,7 @@ export default function Tutor({ lesson }: { lesson: Lesson }) {
           <div className="answer">
             <p className="asked" lang={entry.typed ? undefined : s.lang}>{entry.typed ?? (hi ? entry.qa!.hi.q : entry.qa!.q)}</p>
             <p lang={s.lang}>{answer(entry.qa)}</p>
-            {entry.qa && <blockquote>Page {lesson.pageNo[lesson.side]}: “{entry.qa.cite}”</blockquote>}
+            {entry.qa && <blockquote>{lesson.book === 'lens' ? 'In short' : `Page ${lesson.pageNo[lesson.side]}`}: “{entry.qa.cite}”</blockquote>}
             {canSpeak && <button className="btn quiet small" onClick={() => (speaking ? stop() : speak(answer(entry.qa), s.lang))}>{speaking ? 'Stop' : 'Listen again'}</button>}
           </div>
         )}

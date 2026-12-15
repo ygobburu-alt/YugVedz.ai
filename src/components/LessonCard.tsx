@@ -1,4 +1,4 @@
-import { getBook, pageFile, type Lesson } from '../content/lessons'
+import { getBook, pageFile, placeOf, type Lesson } from '../content/lessons'
 import { useProgress } from '../lib/saved'
 
 /** A lesson shown by its real printed figure. */
@@ -16,7 +16,7 @@ export default function LessonCard({ lesson }: { lesson: Lesson }) {
       <span className="crop"><img src={pageFile(lesson)} alt="" loading="lazy" style={{ width: `${100000 / vw}%`, left: `${(-vx / vw) * 100}%`, top: `${(-vy / vh) * 100}%` }} /></span>
       <span className="txt">
         <strong>{lesson.title}</strong>
-        <span className="muted">{getBook(lesson.book).subject}, page {lesson.pageNo[lesson.side]}{done.includes(lesson.id) ? '. Finished' : seen.includes(lesson.id) ? '. Opened' : ''}</span>
+        <span className="muted">{getBook(lesson.book).subject}, {placeOf(lesson).replace(/^Page/, 'page')}{done.includes(lesson.id) ? '. Finished' : seen.includes(lesson.id) ? '. Opened' : ''}</span>
       </span>
     </a>
   )

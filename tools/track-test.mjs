@@ -53,7 +53,7 @@ for (const [id, spread, side, H, fig] of [['light', 'light', 'r', 1611, [425,575
   await p.screenshot({ path: `${shotDir}/track-${id}.png` })
   const back = await p.evaluate(async () => { window.__away = true; await new Promise((r) => setTimeout(r, 2500)); const lost = document.querySelector('.found').style.display === 'none'; window.__away = false; await new Promise((r) => setTimeout(r, 3000)); return [lost, document.querySelector('.found').style.display === ''] })
   console.log(id, title, `found ${took}ms`, `figure corner error px: median ${e[e.length >> 1]?.toFixed(1)} p90 ${e[Math.floor(e.length * 0.9)]?.toFixed(1)}`, `lost ${errs.out.length - e.length}/80`, `fps ${errs.fps.toFixed(0)}`, 'lost-when-away/refound', back.join())
-  await p.evaluate(() => [...document.querySelectorAll('.act')].find((x) => x.textContent === 'On my desk').click()); await new Promise((r) => setTimeout(r, 2000)); await p.screenshot({ path: `${shotDir}/track-${id}-desk.png` })
+  await p.evaluate(() => [...document.querySelectorAll('.act')].find((x) => x.textContent === 'Play by hand').click()); await new Promise((r) => setTimeout(r, 2000)); await p.screenshot({ path: `${shotDir}/track-${id}-desk.png` })
   await p.close()
 }
 await b.close()

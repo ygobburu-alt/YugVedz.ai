@@ -2,6 +2,7 @@ import { DEFAULT_WHATIF, type WhatIf as Value } from '../ar/figures'
 import type { SceneId } from '../content/film'
 import type { Lesson } from '../content/lessons'
 import { COLOURS, ENTRY, MATERIALS, PRINTED, WORLDS, lampDirection, meanIndex, swingPeriod, trace } from '../lib/optics'
+import { isLens, lensImage, lensWords } from '../lib/lens'
 import { useSupport } from '../support/SupportContext'
 import Measure from './Measure'
 
@@ -68,6 +69,18 @@ export default function WhatIf({ lesson, value, onChange, onScene }: { lesson: L
         <Slider label="Thread length" shown={`${value.value} cm`} min={20} max={200} step={5} value={value.value} onChange={(v) => set({ value: v })} />
         <Chips label="Swing it on" options={WORLDS} value={value.choice} onPick={(choice) => set({ choice })} />
         <Measure label="There and back takes" value={secs} digits={1} unit=" s" max={7.5} compare={{ label: 'One metre of thread on Earth', value: 2 }} words={secs < 1.6 ? 'A quick swing.' : secs < 2.6 ? 'About as long as saying “one elephant, two elephant”.' : 'A slow swing.'} />
+      </>
+    )
+  } else if (isLens(lesson.id)) {
+    const u = value.value / 100, r = lensImage(u)
+    const spots = [{ id: '65', name: 'Inside F' }, { id: '100', name: 'At F' }, { id: '150', name: 'Between F and 2F' }, { id: '200', name: 'At 2F' }, { id: '270', name: 'Beyond 2F' }]
+    body = (
+      <>
+        <Slider label="Object distance" shown={`${u.toFixed(2)} F`} min={40} max={300} value={value.value} onChange={(v) => set({ value: v })} />
+        <Chips label="Put the object" options={spots} value={String(value.value)} onPick={(id) => set({ value: +id })} />
+        <p className="q" role="status">{lensWords(u).replace(/^./, (c) => c.toUpperCase())}.</p>
+        {r && <Measure label="The image is" value={r.size} digits={1} unit=" times the object" max={4} compare={{ label: 'The object', value: 1 }} words={r.size > 1.04 ? 'Bigger than the object.' : r.size < 0.96 ? 'Smaller than the object.' : 'The same size as the object.'} />}
+        <p className="fine">Worked out with the thin lens rule. F is the focal length.</p>
       </>
     )
   } else {

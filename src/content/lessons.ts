@@ -1,4 +1,6 @@
-export type LessonId = 'light' | 'swing' | 'heart' | 'loop' | 'croc'
+import { LENS_LESSONS } from './lens.ts'
+
+export type LessonId = 'light' | 'swing' | 'heart' | 'loop' | 'croc' | 'lensrule' | 'lens1' | 'lens2' | 'lens3' | 'lens4' | 'lens5'
 export type Side = 'l' | 'r'
 
 export type Step = { title: string; say: string; hi: string; /** Stand the 3D model up from the page. */ model?: boolean }
@@ -29,6 +31,8 @@ export type Lesson = {
   /** Printed figure: x, y, width, height, in the same units. */
   fig: [number, number, number, number]
   figName: string
+  /** Printed figure number, when one page holds several lessons. */
+  where?: string
   summary: string
   steps: Step[]
   qas: QA[]
@@ -42,6 +46,7 @@ export const BOOKS: Book[] = [
   { id: 'gorton', title: 'A High School Course in Physics', author: 'F. R. Gorton', year: 1910, subject: 'Physics', source: 'https://archive.org/details/highschoolcourse00gortrich', colour: '#23426b' },
   { id: 'gruenberg', title: 'Elementary Biology', author: 'B. C. Gruenberg', year: 1919, subject: 'Biology', source: 'https://archive.org/details/elementarybiolog00grueuoft', colour: '#2f5d46' },
   { id: 'babbitt', title: 'Jataka Tales', author: 'Ellen C. Babbitt', year: 1912, subject: 'Stories', source: 'https://archive.org/details/jatakatalesanima00babb', colour: '#8c3b2e' },
+  { id: 'lens', title: 'Convex Lens Practice Sheets', author: 'YugVedz.ai', year: 2026, subject: 'Physics', source: '', colour: '#4a3d7c' },
 ]
 
 export const LESSONS: Lesson[] = [
@@ -155,10 +160,13 @@ export const LESSONS: Lesson[] = [
     recap: ['Monkey wanted the fruit so much that he did not stop to think.', 'He got home by thinking clearly while he was afraid.', 'The story can end in different ways, depending on what we choose.'],
     words: 'monkey crocodile story tale film jataka river heart fruit english friend बंदर मगरमच्छ कहानी नदी bandar magarmachh magarmach kahani nadi dost film',
   },
+  ...LENS_LESSONS,
 ]
 
 export const getLesson = (id: string) => LESSONS.find((l) => l.id === id)
 export const getBook = (id: string) => BOOKS.find((b) => b.id === id)!
+/** Where to look in the printed book, in words. */
+export const placeOf = (l: Lesson) => l.where ?? `Page ${l.pageNo[l.side]}`
 export const pageFile = (l: Lesson, side: Side = l.side) => `pages/${l.spread}-${side}.jpg`
 
 const tokens = (s: string) => s.toLowerCase().normalize('NFC').match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
