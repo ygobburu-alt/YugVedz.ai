@@ -13,7 +13,7 @@ Each page has a short passage, suggested tutor questions with a source line, thr
 ## Adding the sample videos
 1. Put the files in this `temp/` folder.
 2. Copy them to `public/media/`.
-3. In `src/content/pages.ts`, set `video: { src: '/media/prism.mp4', description: '...' }` on the page.
+3. In `src/content/pages.ts`, set `video: { src: 'media/prism.mp4', description: '...' }` on the page.
 
 A "Watch" tab then appears beside "Explore". If the file cannot load, the page returns to the interactive figure.
 

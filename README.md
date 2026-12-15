@@ -18,3 +18,9 @@ Open http://localhost:5173. Cameras work on `localhost`; on a phone the app must
 ## Read next
 
 The project context is in [`temp/`](temp): vision, features, neuroinclusion, experience, architecture, and content and media (including how to add sample videos).
+
+## Deployment
+
+Every push to `main` runs the tests and publishes to GitHub Pages: https://ygobburu-alt.github.io/YugVedz.ai/
+
+In the repository settings, Pages > Source must be set to "GitHub Actions".
